@@ -31,7 +31,7 @@ const Footer = () => {
                                 <Image src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Bank_Mandiri_logo_2016.svg" alt="Mandiri" height="40" width="40" />
                                 <Image src="https://upload.wikimedia.org/wikipedia/commons/e/e0/QRIS_Logo.svg" alt="QRIS" height="40" width="40" />
                                 <Image src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="Dana" height="40" width="40" />
-                                <Image src="https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg" alt="Gopay" height="40" width="40" />
+                                <Image src="https://upload.wikimedia.org/wikipedia/commons/6/65/Gopay_logo_%282019%29.svg" alt="Gopay" height="40" width="40" />
                             </div>
                         </div>
                     </div>
