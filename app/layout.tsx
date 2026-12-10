@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+// @ts-expect-error - Next.js provides CSS module typings through next-env.d.ts
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,13 +50,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://bitaradev.vercel.app",
+    url: "https://bitaradev.web.id",
     title: "Bitara Dev - Jasa Pembuatan Website Profesional & Terjangkau",
     description: "Wujudkan impian digitalmu! Website profesional mulai dari harga terjangkau. Proses cepat, hasil berkualitas. Melayani seluruh Indonesia - Madiun, Jember, Surabaya & sekitarnya. Hubungi kami sekarang!",
     siteName: "Bitara Dev",
     images: [
       {
-        url: "https://bitaradev.vercel.app/og-image.jpg",
+        url: "https://bitaradev.web.id/og-image.jpeg",
         width: 1200,
         height: 630,
         alt: "Bitara Dev - Jasa Pembuatan Website Profesional Indonesia",
@@ -67,11 +68,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bitara Dev - Jasa Pembuatan Website Profesional",
     description: "Wujudkan impian digitalmu! Website profesional dengan harga terjangkau. Proses cepat, hasil berkualitas.",
-    images: ["https://bitaradev.vercel.app/og-image.jpg"],
+    images: ["https://bitaradev.web.id/og-image.jpeg"],
     creator: "@bitaradev", 
   },
   alternates: {
-    canonical: "https://bitaradev.vercel.app",
+    canonical: "https://bitaradev.web.id",
   },
   other: {
     "geo.region": "ID-JI",
@@ -88,7 +89,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <head>
-        <meta name="google-site-verification" content="C11AoiDaZwvjiUxnp8DN4o-sDAircX-icm91Ixn448w" />
+        <meta name="google-site-verification" content="ymvREDUPX7ttvHXb48m2IH8jdVYhoQ5Rq01xdyV9hEQ" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -97,7 +98,7 @@ export default function RootLayout({
               "@type": "ProfessionalService",
               "name": "Bitara Dev",
               "description": "Jasa pembuatan website profesional dan terjangkau di Indonesia",
-              "url": "https://bitaradev.vercel.app",
+              "url": "https://bitaradev.web.id",
               "telephone": "+6283136863620",
               "priceRange": "$$",
               "areaServed": [
