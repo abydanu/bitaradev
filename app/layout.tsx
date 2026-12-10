@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-// @ts-expect-error - Next.js provides CSS module typings through next-env.d.ts
 import "./globals.css";
 
 const geistSans = Geist({
