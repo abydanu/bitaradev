@@ -135,7 +135,7 @@ const ProcessSection: React.FC = () => {
                     transition={{ duration: 0.6 }}
                 >
                     <motion.div
-                        className="inline-flex items-center space-x-2 bg-blue-50 text-bitara-primary px-3 md:px-4 py-2 rounded-full text-sm font-medium will-change-transform"
+                        className="inline-flex items-center gap-2 bg-blue-50 border border-bitara-primary/15 text-bitara-primary px-3.5 py-1.5 rounded-full text-sm font-medium"
                         animate={{ y: [0, -6, 0] }}
                         transition={{
                             duration: 2,
@@ -144,13 +144,16 @@ const ProcessSection: React.FC = () => {
                             repeatType: "mirror"
                         }}
                     >
-                        <Rule className="w-2 md:w-4 h-2 md:h-4" />
-                        <span className='text-[12px] md:text-base text-bitara-5'>Alur Kerja Kami</span>
+                        <Rule fontSize='small' className="shrink-0" aria-hidden="true" />
+                        <span className='text-xs sm:text-sm font-semibold tracking-tight text-bitara-5'>Alur Kerja Kami</span>
                     </motion.div>
-                    <h1 className="text-3xl md:text-2xl font-bold text-gray-900 mt-4 mb-4">
-                        Proses Pengembangan Kami
-                    </h1>
-                    <p className="text-gray-600 max-w-2xl mx-auto">
+                    <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-gray-900 leading-[1.18] [text-balance]">
+                        Proses Pengembangan yang{' '}
+                        <span className="bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark bg-clip-text text-transparent">
+                            Terstruktur
+                        </span>
+                    </h2>
+                    <p className="mt-4 text-[15px] sm:text-base lg:text-lg text-gray-600 leading-relaxed">
                         Kami mengikuti pendekatan terstruktur dan transparan untuk memberikan hasil berkualitas tinggi di setiap proyek.
                     </p>
                 </motion.div>

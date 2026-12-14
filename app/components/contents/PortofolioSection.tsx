@@ -30,7 +30,7 @@ const PortfolioSection: React.FC = () => {
     };
 
     const cardVariants = {
-        hidden: { 
+        hidden: {
             opacity: 0,
             y: 30,
             scale: 0.95
@@ -70,15 +70,15 @@ const PortfolioSection: React.FC = () => {
     return (
         <div className="min-h-screen py-16 px-4 mt-20 scroll-mt-11" id='portofolio'>
             <div className="max-w-7xl md:max-w-10/12 mx-auto">
-                <motion.div 
-                    className="text-center mb-12" 
+                <motion.div
+                    className="text-center mb-12"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: 'easeOut' }}
                     viewport={{ once: true }}
                 >
                     <motion.div
-                        className="inline-flex items-center space-x-2 bg-blue-50 text-bitara-primary px-3 md:px-4 py-2 rounded-full text-sm font-medium will-change-transform"
+                        className="inline-flex items-center gap-2 bg-blue-50 border border-bitara-primary/15 text-bitara-primary px-3.5 py-1.5 rounded-full text-sm font-medium"
                         animate={{ y: [0, -6, 0] }}
                         transition={{
                             duration: 2,
@@ -87,18 +87,21 @@ const PortfolioSection: React.FC = () => {
                             repeatType: "mirror"
                         }}
                     >
-                        <Work className="w-2 md:w-4 h-2 md:h-4" />
-                        <span className='text-[12px] md:text-base text-bitara-5'>Portofolio Kami</span>
+                        <Work fontSize='small' className="shrink-0" aria-hidden="true" />
+                        <span className='text-xs sm:text-sm font-semibold tracking-tight text-bitara-5'>Portofolio Kami</span>
                     </motion.div>
-                    <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">
-                        Proyek Premium yang Menginspirasi
-                    </h1>
-                    <p className="text-gray-600 max-w-2xl mx-auto">
+                    <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-gray-900 leading-[1.18] [text-balance]">
+                        <span className="bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark bg-clip-text text-transparent">
+                            Proyek Premium
+                        </span>{' '}
+                        yang menginspirasi
+                    </h2>
+                    <p className="mt-4 text-[15px] sm:text-base lg:text-lg text-gray-600 leading-relaxed">
                         Lihat beberapa proyek terbaik kami yang menunjukkan keahlian dan kreativitas yang kami bawa ke setiap proyek klien.
                     </p>
                 </motion.div>
 
-                <motion.div 
+                <motion.div
                     className="flex flex-wrap justify-center gap-3 mb-12"
                     initial="hidden"
                     whileInView="visible"
@@ -121,7 +124,7 @@ const PortfolioSection: React.FC = () => {
                     ))}
                 </motion.div>
 
-                <motion.div 
+                <motion.div
                     className="flex flex-wrap gap-8 justify-center"
                     variants={containerVariants}
                     initial="hidden"
@@ -130,7 +133,7 @@ const PortfolioSection: React.FC = () => {
                 >
                     <AnimatePresence>
                         {filteredItems.map((item) => (
-                            <motion.div 
+                            <motion.div
                                 key={item.id}
                                 variants={cardVariants}
                                 initial="hidden"

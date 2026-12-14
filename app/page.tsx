@@ -9,18 +9,26 @@ import PortofolioSection from './components/contents/PortofolioSection';
 import ProcessSection from './components/contents/AlurSection';
 import TestimonialSection from './components/contents/TestimoniSection';
 import Footer from './components/ui/Footer';
+import styles from './page-background.module.css';
 
 
 const page = () => {
   return (
     <>
-      <div className="min-h-screen w-full relative scroll-smooth">
-        <div
-          className="fixed inset-0 -z-10 pointer-events-none bg-white"
-          style={{
-            background: "radial-gradient(125% 125% at 50% 10%, #ffffff 40%, #3aabdb  100%)",
-          }}
-        />
+      <div className="min-h-screen w-full relative isolate scroll-smooth">
+        <div aria-hidden="true" className={styles.background}>
+          <div className={styles.beam} />
+          <div className={`${styles.arc} ${styles.heroBack}`} />
+          <div className={`${styles.arc} ${styles.heroMid}`} />
+          <div className={`${styles.arc} ${styles.heroFront}`} />
+          <div className={`${styles.arc} ${styles.services}`} />
+          <div className={`${styles.arc} ${styles.pricing}`} />
+          <div className={`${styles.arc} ${styles.portfolio}`} />
+          <div className={`${styles.arc} ${styles.process}`} />
+          <div className={`${styles.arc} ${styles.voices}`} />
+          <div className={`${styles.arc} ${styles.footerBack}`} />
+          <div className={`${styles.arc} ${styles.footerFront}`} />
+        </div>
         <Navbar />
         <HeroSection />
         <StatisticSection />

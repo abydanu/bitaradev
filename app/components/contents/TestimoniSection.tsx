@@ -12,7 +12,7 @@ const TestimonialsSection: React.FC = () => {
     <section className="py-20 bg-gray-50 relative overflow-hidden mt-20 scroll-mt-9" id='testimoni'>
       <motion.div className="max-w-9/12 mx-auto px-4 mb-16 text-center">
         <motion.div
-          className="inline-flex items-center space-x-2 bg-blue-50 text-bitara-primary px-3 md:px-4 py-2 rounded-full text-sm font-medium will-change-transform"
+          className="inline-flex items-center gap-2 bg-blue-50 border border-bitara-primary/15 text-bitara-primary px-3.5 py-1.5 rounded-full text-sm font-medium"
           animate={{ y: [0, -6, 0] }}
           transition={{
             duration: 2,
@@ -21,8 +21,8 @@ const TestimonialsSection: React.FC = () => {
             repeatType: "mirror"
           }}
         >
-          <RateReview className="w-2 md:w-4 h-2 md:h-4" />
-          <span className='text-[12px] md:text-base text-bitara-5'>Testimoni Klien Kami</span>
+          <RateReview fontSize='small' className="shrink-0" aria-hidden="true" />
+          <span className='text-xs sm:text-sm font-semibold tracking-tight text-bitara-5'>Testimoni Klien Kami</span>
         </motion.div>
         <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">
           Apa Kata Klien Kami
