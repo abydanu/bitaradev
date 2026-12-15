@@ -3,24 +3,27 @@
 import CodeIcon from '@mui/icons-material/Code';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
+import { formatCurrency, formatNumber } from '@/app/i18n/format';
+import { useLanguage } from '../providers/LanguageProvider';
 
 type ShowcaseTab = 'website' | 'ecommerce' | 'webapp';
 
 interface ShowcaseOption {
     id: ShowcaseTab;
-    label: string;
     url: string;
 }
 
 const SHOWCASE_TABS: ShowcaseOption[] = [
-    { id: 'website', label: 'Website Bisnis', url: 'bitaradev.com/company-profile' },
-    { id: 'ecommerce', label: 'Toko Online', url: 'bitaradev.com/storefront' },
-    { id: 'webapp', label: 'Aplikasi Web', url: 'bitaradev.com/dashboard' },
+    { id: 'website', url: 'bitaradev.com/company-profile' },
+    { id: 'ecommerce', url: 'bitaradev.com/storefront' },
+    { id: 'webapp', url: 'bitaradev.com/dashboard' },
 ];
 
 const WHATSAPP_URL = 'https://wa.me/6283136863620';
 
 const HeroSection = () => {
+    const { t, locale } = useLanguage();
+    const h = t.hero;
     const [activeTab, setActiveTab] = useState<ShowcaseTab>('website');
     const prefersReducedMotion = useReducedMotion();
 
@@ -28,147 +31,116 @@ const HeroSection = () => {
 
     return (
         <section className="relative overflow-hidden scroll-mt-20">
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-linear-to-b from-blue-50/50 via-transparent to-transparent"
-            />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 lg:pb-24">
+                <motion.div
+                    className="mx-auto flex max-w-4xl flex-col items-center text-center"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+                >
+                    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-bitara-primary/20 bg-surface/70 py-1 pl-1 pr-4 backdrop-blur">
+                        <span className="flex size-7 items-center justify-center rounded-full bg-bitara-so-dark text-white">
+                            <CodeIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold tracking-tight text-brand-ink">{h.badge}</span>
+                    </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:py-24">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 xl:gap-16 items-center">
-                    <motion.div
-                        className="lg:col-span-6 relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left"
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                            duration: prefersReducedMotion ? 0 : 0.5,
-                            ease: [0.16, 1, 0.3, 1],
-                        }}
-                    >
-                        <motion.div
-                            className="inline-flex items-center gap-2 bg-blue-50 border border-bitara-primary/15 text-bitara-primary px-3.5 py-1.5 rounded-full text-sm font-medium mb-3"
-                            animate={{ y: [0, -6, 0] }}
-                            transition={{
-                                duration: 2,
-                                ease: "easeInOut",
-                                repeat: Infinity,
-                                repeatType: "mirror"
-                            }}
+                    <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-[-0.035em] text-ink leading-[1.08] [text-balance]">
+                        {h.titleBefore}{' '}
+                        <span className="bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark bg-clip-text text-transparent">
+                            {h.titleHighlight}
+                        </span>{' '}
+                        {h.titleAfter}
+                    </h1>
+
+                    <p className="mt-6 max-w-2xl text-[15px] sm:text-lg text-ink-soft leading-relaxed [text-pretty]">
+                        {h.description}
+                    </p>
+
+                    <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+                        <a
+                            href={WHATSAPP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/btn inline-flex items-center justify-between gap-4 rounded-full bg-bitara-so-dark py-2 pl-7 pr-2 font-semibold text-white shadow-lg overflow-hidden relative shadow-bitara-primary/30 transition-all duration-500 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary focus-visible:ring-offset-2"
                         >
-                            <CodeIcon fontSize='small' className="shrink-0" aria-hidden="true" />
-                            <span className='text-xs sm:text-sm font-semibold tracking-tight text-bitara-5'>Website Profesional & Cepat</span>
-                        </motion.div>
-
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black leading-[1.15] max-w-xl [text-balance]">
-                            Wujudkan Impian Digitalmu Lewat{' '}
-                            <span className="bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark bg-clip-text text-transparent">
-                                Website
-                            </span>{' '}
-                            yang Terjangkau dan Profesional
-                        </h1>
-
-                        <p className="mt-5 text-[15px] sm:text-base lg:text-lg text-gray-600 leading-relaxed max-w-xl">
-                            Kami bantu siapa pun dari anak muda hingga orang tua punya website profesional dan mudah digunakan. Dengan harga ramah dan proses cepat, kami wujudkan website dan aplikasi yang berkualitas agar bisnismu tampil percaya diri di dunia digital.
-                        </p>
-
-                        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
-                            <a
-                                href={WHATSAPP_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="relative overflow-hidden inline-flex items-center justify-center gap-2.5 bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark text-white px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold shadow-md shadow-bitara-primary/20 hover:shadow-lg hover:shadow-bitara-primary/25 hover:brightness-105 active:scale-[0.98] transition-all duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 focus-visible:ring-offset-2"
-                            >
-                                <span
-                                    aria-hidden="true"
-                                    className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12"
-                                />
-                                <span className="relative z-10">Pesan Sekarang</span>
-                                <svg
-                                    width="18"
-                                    height="18"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    aria-hidden="true"
-                                    className="relative z-10 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-                                >
+                            <span aria-hidden="true" className="absolute inset-y-0 -left-full w-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+                            <span className="relative z-10">{h.primaryCta}</span>
+                            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-bitara-primary transition-transform duration-300 group-hover/btn:-rotate-45">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M5 12h14" />
                                     <path d="m12 5 7 7-7 7" />
                                 </svg>
-                            </a>
+                            </span>
+                        </a>
+                        <a
+                            href="#portofolio"
+                            className="inline-flex items-center justify-center rounded-full border border-line bg-surface/70 px-8 py-4 font-semibold text-ink backdrop-blur transition-colors hover:border-bitara-primary/50 hover:text-bitara-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40"
+                        >
+                            {h.secondaryCta}
+                        </a>
+                    </div>
 
-                            <a
-                                href="#portofolio"
-                                className="inline-flex items-center justify-center gap-2 bg-white text-gray-900 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold border border-gray-200 hover:border-bitara-primary/40 hover:text-bitara-primary hover:bg-blue-50/50 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 focus-visible:ring-offset-2"
-                            >
-                                <span>Lihat Proyek</span>
-                            </a>
-                        </div>
+                    <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-ink-soft">
+                        {[h.points.pricing, h.points.responsive, h.points.delivery].map((point) => (
+                            <li key={point} className="flex items-center gap-2">
+                                <span aria-hidden="true" className="size-1.5 rounded-full bg-bitara-primary" />
+                                {point}
+                            </li>
+                        ))}
+                    </ul>
+                </motion.div>
 
-                        <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs sm:text-sm text-gray-500 font-medium">
-                            <span>Harga Transparan</span>
-                            <span aria-hidden="true" className="text-gray-200">·</span>
-                            <span>Desain Responsif</span>
-                            <span aria-hidden="true" className="text-gray-200">·</span>
-                            <span>Pengerjaan Cepat &amp; Terarah</span>
-                        </div>
-                    </motion.div>
-
-                    <motion.div
-                        className="lg:col-span-6 relative z-0 min-w-0"
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                            duration: prefersReducedMotion ? 0 : 0.55,
-                            ease: [0.16, 1, 0.3, 1],
-                            delay: prefersReducedMotion ? 0 : 0.12,
-                        }}
+                <motion.div
+                    className="mx-auto mt-14 min-w-0 max-w-4xl"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                        duration: prefersReducedMotion ? 0 : 0.6,
+                        ease: [0.16, 1, 0.3, 1],
+                        delay: prefersReducedMotion ? 0 : 0.12,
+                    }}
+                >
+                    <div
+                        role="tablist"
+                        aria-label={h.showcaseLabel}
+                        className="mx-auto mb-4 flex w-fit max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-surface/70 p-1 shadow-sm backdrop-blur"
                     >
-                        <div className="bg-white rounded-2xl shadow-xl shadow-gray-900/5 border border-gray-200 overflow-hidden">
-                            <div className="bg-gray-100/80 px-4 py-3 flex items-center justify-between gap-3 border-b border-gray-200">
-                                <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                        {SHOWCASE_TABS.map((tab) => {
+                            const isActive = activeTab === tab.id;
+                            return (
+                                <button
+                                    key={tab.id}
+                                    role="tab"
+                                    type="button"
+                                    aria-selected={isActive}
+                                    onClick={() => setActiveTab(tab.id)}
+                                    className={`shrink-0 whitespace-nowrap rounded-full px-3 sm:px-5 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bitara-primary ${isActive ? 'bg-bitara-so-dark text-white' : 'text-ink-soft hover:text-bitara-primary'
+                                        }`}
+                                >
+                                    {h.tabs[tab.id]}
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <div className="rounded-[1.75rem] border border-line bg-surface/40 p-2 sm:p-3 shadow-[0_40px_90px_-30px_rgba(58,171,219,0.55)] backdrop-blur-md">
+                        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+                            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+                                <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
                                     <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
                                     <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                                     <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
                                 </div>
-
-                                <div className="flex-1 min-w-0 bg-white border border-gray-200/80 rounded-lg px-3 py-1 text-[11px] sm:text-xs text-gray-500 truncate text-center">
+                                <div className="min-w-0 flex-1 truncate rounded-full bg-surface-muted px-3 py-1 text-center text-[11px] sm:text-xs text-ink-mute">
                                     {currentTab.url}
                                 </div>
-
-                                <span className="hidden sm:inline-block text-[11px] font-semibold text-bitara-primary shrink-0">
-                                    Live Preview
+                                <span className="hidden shrink-0 text-[11px] font-semibold text-bitara-primary sm:inline-block">
+                                    {h.livePreview}
                                 </span>
                             </div>
 
-                            <div
-                                role="tablist"
-                                aria-label="Contoh produk digital Bitara Dev"
-                                className="px-4 sm:px-5 pt-3.5 pb-3 border-b border-gray-100 bg-white flex items-center gap-1.5 overflow-x-auto"
-                            >
-                                {SHOWCASE_TABS.map((tab) => {
-                                    const isActive = activeTab === tab.id;
-                                    return (
-                                        <button
-                                            key={tab.id}
-                                            role="tab"
-                                            type="button"
-                                            aria-selected={isActive}
-                                            onClick={() => setActiveTab(tab.id)}
-                                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${isActive
-                                                    ? 'bg-bitara-primary text-white shadow-xs'
-                                                    : 'bg-gray-100/80 text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                                                }`}
-                                        >
-                                            {tab.label}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-
-                            <div className="p-4 sm:p-6 bg-blue-50/40 min-h-[300px] sm:min-h-80 flex flex-col justify-between">
+                            <div className="p-4 sm:p-6 bg-surface-tint min-h-[300px] sm:min-h-80 flex flex-col justify-between">
                                 <AnimatePresence mode="wait">
                                     {activeTab === 'website' && (
                                         <motion.div
@@ -179,50 +151,50 @@ const HeroSection = () => {
                                             transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
                                             className="space-y-4"
                                         >
-                                            <div className="bg-white rounded-xl border border-gray-200/80 p-3 flex items-center justify-between gap-2">
+                                            <div className="bg-surface rounded-xl border border-line p-3 flex items-center justify-between gap-2">
                                                 <div className="flex items-center gap-2">
                                                     <span className="w-6 h-6 rounded-lg bg-linear-to-br from-bitara-primary to-bitara-dark shrink-0" />
-                                                    <span className="text-xs font-bold text-gray-900">Your Company</span>
+                                                    <span className="text-xs font-bold text-ink">{h.website.company}</span>
                                                 </div>
-                                                <div className="hidden sm:flex items-center gap-3 text-[11px] text-gray-500 font-medium">
-                                                    <span>Layanan</span>
-                                                    <span>Tentang</span>
-                                                    <span>Kontak</span>
+                                                <div className="hidden sm:flex items-center gap-3 text-[11px] text-ink-mute font-medium">
+                                                    <span>{h.website.menu.services}</span>
+                                                    <span>{h.website.menu.about}</span>
+                                                    <span>{h.website.menu.contact}</span>
                                                 </div>
                                                 <span className="px-2.5 py-1 rounded-md bg-bitara-primary/10 text-bitara-primary text-[11px] font-semibold">
-                                                    Konsultasi
+                                                    {h.website.consult}
                                                 </span>
                                             </div>
 
                                             <div className="rounded-xl bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark p-4 sm:p-5 text-white">
                                                 <p className="text-[11px] font-medium text-white/80">
-                                                    Solusi Bisnis Modern
+                                                    {h.website.eyebrow}
                                                 </p>
                                                 <p className="mt-1 text-sm sm:text-base font-bold leading-snug max-w-xs">
-                                                    Tingkatkan Kredibilitas Brand Anda Secara Online
+                                                    {h.website.headline}
                                                 </p>
                                                 <div className="mt-3 flex items-center gap-2">
                                                     <span className="px-3 py-1 rounded-md bg-white text-bitara-primary text-[11px] font-semibold">
-                                                        Mulai Sekarang
+                                                        {h.website.start}
                                                     </span>
                                                     <span className="px-3 py-1 rounded-md border border-white/30 text-white text-[11px] font-medium">
-                                                        Pelajari
+                                                        {h.website.learn}
                                                     </span>
                                                 </div>
                                             </div>
 
                                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                                 {[
-                                                    { title: 'Mobile Ready', desc: 'Rapi di semua layar' },
-                                                    { title: 'SEO Friendly', desc: 'Mudah ditemukan' },
-                                                    { title: 'Integrasi WA', desc: 'Order lebih cepat' },
+                                                    { title: h.website.mobileTitle, desc: h.website.mobileDesc },
+                                                    { title: h.website.seoTitle, desc: h.website.seoDesc },
+                                                    { title: h.website.waTitle, desc: h.website.waDesc },
                                                 ].map((item) => (
                                                     <div
                                                         key={item.title}
-                                                        className="bg-white rounded-xl border border-gray-200/80 p-3"
+                                                        className="bg-surface rounded-xl border border-line p-3"
                                                     >
-                                                        <p className="text-xs font-semibold text-gray-900">{item.title}</p>
-                                                        <p className="mt-0.5 text-[11px] text-gray-500">{item.desc}</p>
+                                                        <p className="text-xs font-semibold text-ink">{item.title}</p>
+                                                        <p className="mt-0.5 text-[11px] text-ink-mute">{item.desc}</p>
                                                     </div>
                                                 ))}
                                             </div>
@@ -238,50 +210,50 @@ const HeroSection = () => {
                                             transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
                                             className="space-y-4"
                                         >
-                                            <div className="bg-white rounded-xl border border-gray-200/80 p-3 flex items-center justify-between gap-3">
-                                                <span className="text-xs font-bold text-gray-900">Katalog Produk</span>
+                                            <div className="bg-surface rounded-xl border border-line p-3 flex items-center justify-between gap-3">
+                                                <span className="text-xs font-bold text-ink">{h.store.catalog}</span>
                                                 <div className="flex items-center gap-2">
-                                                    <span className="px-2.5 py-1 rounded-md bg-gray-100 text-[11px] text-gray-600 font-medium">
-                                                        Semua Kategori
+                                                    <span className="px-2.5 py-1 rounded-md bg-surface-muted text-[11px] text-ink-soft font-medium">
+                                                        {h.store.allCategories}
                                                     </span>
                                                     <span className="px-2.5 py-1 rounded-md bg-bitara-primary text-white text-[11px] font-semibold tabular-nums">
-                                                        Keranjang (2)
+                                                        {h.store.cart} (2)
                                                     </span>
                                                 </div>
                                             </div>
 
                                             <div className="grid grid-cols-2 gap-3">
                                                 {[
-                                                    { name: 'Paket Kopi Artisan', price: 'Rp 145.000', tag: 'Terlaris' },
-                                                    { name: 'Gift Box Premium', price: 'Rp 289.000', tag: 'Stok Tersedia' },
+                                                    { name: h.store.coffee, price: formatCurrency(145000, locale), tag: h.store.bestSeller },
+                                                    { name: h.store.gift, price: formatCurrency(289000, locale), tag: h.store.inStock },
                                                 ].map((product) => (
                                                     <div
                                                         key={product.name}
-                                                        className="bg-white rounded-xl border border-gray-200/80 p-3 flex flex-col justify-between"
+                                                        className="bg-surface rounded-xl border border-line p-3 flex flex-col justify-between"
                                                     >
                                                         <div>
-                                                            <div className="h-20 rounded-lg bg-linear-to-br from-blue-50 to-bitara-secondary/20 border border-bitara-primary/10 flex items-center justify-center">
+                                                            <div className="h-20 rounded-lg bg-linear-to-br from-surface-tint to-bitara-secondary/20 border border-bitara-primary/10 flex items-center justify-center">
                                                                 <span className="text-[11px] font-semibold text-bitara-primary">
                                                                     {product.tag}
                                                                 </span>
                                                             </div>
-                                                            <p className="mt-2.5 text-xs font-semibold text-gray-900 truncate">
+                                                            <p className="mt-2.5 text-xs font-semibold text-ink truncate">
                                                                 {product.name}
                                                             </p>
                                                             <p className="mt-0.5 text-xs font-bold text-bitara-primary tabular-nums">
                                                                 {product.price}
                                                             </p>
                                                         </div>
-                                                        <span className="mt-2.5 block text-center py-1.5 rounded-lg bg-gray-100 text-gray-900 text-[11px] font-semibold">
-                                                            + Tambah ke Keranjang
+                                                        <span className="mt-2.5 block text-center py-1.5 rounded-lg bg-surface-muted text-ink text-[11px] font-semibold">
+                                                            {h.store.addToCart}
                                                         </span>
                                                     </div>
                                                 ))}
                                             </div>
 
-                                            <div className="bg-white rounded-xl border border-gray-200/80 px-3.5 py-2.5 flex items-center justify-between">
-                                                <span className="text-[11px] text-gray-500">Pembayaran otomatis &amp; resi instan</span>
-                                                <span className="text-xs font-bold text-gray-900 tabular-nums">Rp 434.000</span>
+                                            <div className="bg-surface rounded-xl border border-line px-3.5 py-2.5 flex items-center justify-between">
+                                                <span className="text-[11px] text-ink-mute">{h.store.checkout}</span>
+                                                <span className="text-xs font-bold text-ink tabular-nums">Rp 434.000</span>
                                             </div>
                                         </motion.div>
                                     )}
@@ -297,27 +269,27 @@ const HeroSection = () => {
                                         >
                                             <div className="grid grid-cols-3 gap-2.5">
                                                 {[
-                                                    { label: 'Pengunjung', value: '12.480' },
-                                                    { label: 'Konversi', value: '4.8%' },
-                                                    { label: 'Kecepatan', value: '0.6s' },
+                                                    { label: h.webapp.visitors, value: formatNumber(12480, locale) },
+                                                    { label: h.webapp.conversion, value: `${formatNumber(4.8, locale)}%` },
+                                                    { label: h.webapp.speed, value: `${formatNumber(0.6, locale)}s` },
                                                 ].map((stat) => (
                                                     <div
                                                         key={stat.label}
-                                                        className="bg-white rounded-xl border border-gray-200/80 p-3"
+                                                        className="bg-surface rounded-xl border border-line p-3"
                                                     >
-                                                        <p className="text-[11px] text-gray-500 truncate">{stat.label}</p>
-                                                        <p className="mt-1 text-sm sm:text-base font-bold text-gray-900 tabular-nums">
+                                                        <p className="text-[11px] text-ink-mute truncate">{stat.label}</p>
+                                                        <p className="mt-1 text-sm sm:text-base font-bold text-ink tabular-nums">
                                                             {stat.value}
                                                         </p>
                                                     </div>
                                                 ))}
                                             </div>
 
-                                            <div className="bg-white rounded-xl border border-gray-200/80 p-4">
+                                            <div className="bg-surface rounded-xl border border-line p-4">
                                                 <div className="flex items-center justify-between mb-3">
                                                     <div>
-                                                        <p className="text-xs font-bold text-gray-900">Performa &amp; Pertumbuhan</p>
-                                                        <p className="text-[11px] text-gray-500">Ringkasan aktivitas 6 bulan terakhir</p>
+                                                        <p className="text-xs font-bold text-ink">{h.webapp.performance}</p>
+                                                        <p className="text-[11px] text-ink-mute">{h.webapp.summary}</p>
                                                     </div>
                                                     <span className="text-xs font-bold text-bitara-primary tabular-nums">+38%</span>
                                                 </div>
@@ -327,8 +299,8 @@ const HeroSection = () => {
                                                         <div key={idx} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
                                                             <div
                                                                 className={`w-full rounded-t-md ${idx === 5
-                                                                        ? 'bg-linear-to-t from-bitara-primary to-bitara-dark'
-                                                                        : 'bg-bitara-primary/20'
+                                                                    ? 'bg-linear-to-t from-bitara-primary to-bitara-dark'
+                                                                    : 'bg-bitara-primary/20'
                                                                     }`}
                                                                 style={{ height: `${height}%` }}
                                                             />
@@ -337,12 +309,12 @@ const HeroSection = () => {
                                                 </div>
                                             </div>
 
-                                            <div className="bg-white rounded-xl border border-gray-200/80 px-3.5 py-2.5 flex items-center justify-between">
-                                                <span className="text-[11px] font-medium text-gray-600">
-                                                    Sistem terintegrasi database &amp; API
+                                            <div className="bg-surface rounded-xl border border-line px-3.5 py-2.5 flex items-center justify-between">
+                                                <span className="text-[11px] font-medium text-ink-soft">
+                                                    {h.webapp.integrated}
                                                 </span>
                                                 <span className="text-[11px] font-semibold text-bitara-primary">
-                                                    Siap Pakai
+                                                    {h.webapp.ready}
                                                 </span>
                                             </div>
                                         </motion.div>
@@ -350,11 +322,11 @@ const HeroSection = () => {
                                 </AnimatePresence>
                             </div>
                         </div>
-                    </motion.div>
-                </div>
+                    </div>
+                </motion.div>
             </div>
         </section>
     );
 };
 
-export default HeroSection;
+export default HeroSection;

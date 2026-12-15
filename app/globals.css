@@ -1,19 +1,55 @@
 @import "tailwindcss";
 
+/* Warna brand tidak berubah di tema mana pun */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-
   --bitara: #2E59A0;
   --bitara-2: #3AABDB;
   --bitara-3: #0A2459;
-  --bitara-4: #8281C2; 
-  --bitara-5: #11246C;  
+  --bitara-4: #8281C2;
+  --bitara-5: #11246C;
+
+  /* Tema terang (default) */
+  --background: #ffffff;
+  --foreground: #171717;
+  --surface: #ffffff;
+  --surface-muted: #f3f4f6;
+  --surface-tint: #eef6fb;
+  --ink: #111827;
+  --ink-soft: #4b5563;
+  --ink-mute: #6b7280;
+  --line: #e5e7eb;
+  --brand-ink: var(--bitara-5);
+  color-scheme: light;
 }
+
+/* Tema gelap: turunan dari navy brand, bukan sekadar hitam */
+:root[data-theme="dark"] {
+  --background: #060e1d;
+  --foreground: #e8eff9;
+  --surface: #0d1a31;
+  --surface-muted: #14233f;
+  --surface-tint: #0a1629;
+  --ink: #eaf1fb;
+  --ink-soft: #b3c1d6;
+  --ink-mute: #8496b0;
+  --line: #1f3050;
+  --brand-ink: #dbeafe;
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-tint: var(--surface-tint);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-line: var(--line);
+  --color-brand-ink: var(--brand-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
@@ -24,13 +60,6 @@
   --color-bitara-5: var(--bitara-5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -39,5 +68,72 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 200ms ease, color 200ms ease;
 }
+
+/* Transisi halus hanya saat pengguna mengganti tema */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease, box-shadow 250ms ease !important;
+}
+
+/* Tahan tampilan sebentar bila bahasa tersimpan bukan bahasa HTML server */
+html[data-lang-pending] body {
+  visibility: hidden;
+}
+
+
+
+/* ================================
+   CUSTOM SCROLLBAR - BITARA DEV
+================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3AABDB transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #3AABDB, #2E59A0);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+
+::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  background-image: linear-gradient(180deg, #2E59A0, #2E59A0);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}

@@ -3,9 +3,13 @@
 import { Check, CreditCard } from '@mui/icons-material';
 import { paketHarga } from '@/app/data/paketHarga';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { formatCurrency } from '@/app/i18n/format';
+import { useLanguage } from '../providers/LanguageProvider';
 
 const PaketSection = () => {
     const prefersReducedMotion = useReducedMotion();
+    const { t, locale } = useLanguage();
+    const p = t.pricing;
 
     const containerVariants: Variants = {
         hidden: { opacity: 0 },
@@ -32,9 +36,13 @@ const PaketSection = () => {
         },
     };
 
-    const getWhatsAppLink = (paket: (typeof paketHarga)[0]) => {
+    const getPrice = (paket: (typeof paketHarga)[number]) =>
+        paket.harga === null ? p.custom : formatCurrency(paket.harga, locale);
+
+    const getWhatsAppLink = (paket: (typeof paketHarga)[number]) => {
         const phoneNumber = '6283136863620';
-        const message = `Halo, saya tertarik dengan paket *${paket.nama}* (${paket.harga}${paket.periode})`;
+        const name = p.packages[paket.id].name;
+        const message = `${p.whatsappMessage} *${name}* (${getPrice(paket)} ${p.period})`;
 
         return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     };
@@ -53,30 +61,22 @@ const PaketSection = () => {
                     viewport={{ once: true, amount: 0.2 }}
                 >
 
-                    <motion.div
-                        className="inline-flex items-center gap-2 bg-blue-50 border border-bitara-primary/15 text-bitara-primary px-3.5 py-1.5 rounded-full text-sm font-medium"
-                        animate={{ y: [0, -6, 0] }}
-                        transition={{
-                            duration: 2,
-                            ease: "easeInOut",
-                            repeat: Infinity,
-                            repeatType: "mirror"
-                        }}
-                    >
-                        <CreditCard fontSize='small' className="shrink-0" aria-hidden="true" />
-                        <span className='text-xs sm:text-sm font-semibold tracking-tight text-bitara-5'>Harga Paket Kami</span>
-                    </motion.div>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-bitara-primary/20 bg-surface/70 py-1 pl-1 pr-4">
+                        <span className="flex size-7 items-center justify-center rounded-full bg-bitara-so-dark text-white">
+                            <CreditCard sx={{ fontSize: 15 }} aria-hidden="true" />
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold tracking-tight text-brand-ink">{p.badge}</span>
+                    </div>
 
-                    <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-gray-900 leading-[1.18] [text-balance]">
-                        Solusi Digital untuk{' '}
+                    <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-[-0.035em] text-ink leading-[1.08] [text-balance]">
+                        {p.titleBefore}{' '}
                         <span className="bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark bg-clip-text text-transparent">
-                            Setiap Kebutuhan
+                            {p.titleHighlight}
                         </span>
                     </h2>
 
-                    <p className="mt-4 text-[15px] sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-                        Pilih paket yang sesuai dengan kebutuhan dan anggaran bisnis Anda untuk meningkatkan
-                        kehadiran digital Anda dengan hasil terbaik.
+                    <p className="mt-4 text-[15px] sm:text-base lg:text-lg text-ink-soft leading-relaxed">
+                        {p.description}
                     </p>
                 </motion.div>
 
@@ -87,125 +87,132 @@ const PaketSection = () => {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.08 }}
                 >
-                    {paketHarga.map((paket, index) => (
-                        <motion.article
-                            key={paket.nama}
-                            variants={cardVariants}
-                            className="group relative flex flex-col h-full bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm hover:shadow-xl hover:border-bitara-primary/30 transition-all duration-300"
-                        >
-                            <div className="pb-6 border-b border-gray-200/70">
-                                <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-bitara-primary/10 text-bitara-5 mb-5">
-                                    {index === 0 && (
-                                        <svg
-                                            className="w-6 h-6"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                            aria-hidden="true"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M13 10V3L4 14h7v7l9-11h-7z"
-                                            />
-                                        </svg>
-                                    )}
-                                    {index === 1 && (
-                                        <svg
-                                            className="w-6 h-6"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                            aria-hidden="true"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                                            />
-                                        </svg>
-                                    )}
-                                    {index === 2 && (
-                                        <svg
-                                            className="w-6 h-6"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            viewBox="0 0 24 24"
-                                            aria-hidden="true"
-                                        >
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                                            />
-                                        </svg>
-                                    )}
-                                </div>
+                    {paketHarga.map((paket, index) => {
+                        const featured = index === 1;
+                        const pkg = p.packages[paket.id];
 
-                                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900">
-                                    {paket.nama}
-                                </h3>
-
-                                <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-                                    {paket.deskripsi}
-                                </p>
-
-                                <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                                    <span className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 tabular-nums">
-                                        {paket.harga}
-                                    </span>
-                                    {paket.periode && (
-                                        <span className="text-sm font-medium text-gray-600">
-                                            {paket.periode}
-                                        </span>
-                                    )}
-                                </div>
-                            </div>
-
-                            <div className="py-6 flex-1">
-                                <ul className="space-y-3.5">
-                                    {paket.fitur.map((fitur, fiturIndex) => (
-                                        <li
-                                            key={fiturIndex}
-                                            className="flex items-start gap-3"
-                                        >
-                                            <span
-                                                className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 bg-green-100 text-green-600"
+                        return (
+                            <motion.article
+                                key={paket.id}
+                                variants={cardVariants}
+                                className={`relative flex flex-col h-full rounded-4xl border p-7 sm:p-8 transition-shadow duration-300 ${featured
+                                    ? 'border-bitara-so-dark bg-bitara-so-dark shadow-[0_40px_80px_-30px_rgba(58,171,219,0.8)] lg:-my-4 lg:py-12'
+                                    : 'border-line bg-surface/75 backdrop-blur shadow-sm hover:shadow-xl hover:shadow-bitara-primary/20'
+                                    }`}
+                            >
+                                <div className={`pb-6 border-b ${featured ? 'border-white/10' : 'border-line'}`}>
+                                    <div className={`size-12 rounded-full flex items-center justify-center mb-6 ${featured ? 'bg-bitara-primary text-bitara-so-dark' : 'bg-bitara-primary/10 text-brand-ink'}`}>
+                                        {index === 0 && (
+                                            <svg
+                                                className="w-6 h-6"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
                                                 aria-hidden="true"
                                             >
-                                                <Check className="w-3 h-3" />
-                                            </span>
-                                            <span className="text-gray-700 text-sm leading-relaxed">
-                                                {fitur}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                                                />
+                                            </svg>
+                                        )}
+                                        {index === 1 && (
+                                            <svg
+                                                className="w-6 h-6"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                                                />
+                                            </svg>
+                                        )}
+                                        {index === 2 && (
+                                            <svg
+                                                className="w-6 h-6"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                viewBox="0 0 24 24"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    strokeWidth={2}
+                                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                                                />
+                                            </svg>
+                                        )}
+                                    </div>
 
-                            <div className="pt-2 mt-auto">
-                                <a
-                                    href={getWhatsAppLink(paket)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="relative overflow-hidden w-full py-3.5 px-6 rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 group/btn shadow-sm hover:shadow-md hover:brightness-105 active:scale-[0.98] bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark text-white flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 focus-visible:ring-offset-2"
-                                >
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-white/20 skew-x-12"
-                                    />
-                                    <span className="relative z-10">{paket.textTombol}</span>
-                                </a>
-                            </div>
-                        </motion.article>
-                    ))}
+                                    <h3 className={`text-xl sm:text-2xl font-bold tracking-tight ${featured ? 'text-white' : 'text-ink'}`}>
+                                        {pkg.name}
+                                    </h3>
+
+                                    <p className={`mt-2 text-sm leading-relaxed ${featured ? 'text-gray-300' : 'text-ink-soft'}`}>
+                                        {pkg.description}
+                                    </p>
+
+                                    <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+                                        <span className={`text-4xl font-bold tracking-[-0.035em] tabular-nums ${featured ? 'text-white' : 'text-ink'}`}>
+                                            {getPrice(paket)}
+                                        </span>
+                                        <span className={`text-sm font-medium ${featured ? 'text-gray-400' : 'text-ink-soft'}`}>
+                                                {p.period}
+                                            </span>
+                                    </div>
+                                </div>
+
+                                <div className="py-6 flex-1">
+                                    <ul className="space-y-3.5">
+                                        {pkg.features.map((fitur, fiturIndex) => (
+                                            <li
+                                                key={fiturIndex}
+                                                className="flex items-start gap-3"
+                                            >
+                                                <span
+                                                    className="size-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 bg-bitara-primary/15 text-bitara-primary"
+                                                    aria-hidden="true"
+                                                >
+                                                    <Check sx={{ fontSize: 13 }} />
+                                                </span>
+                                                <span className={`text-sm leading-relaxed ${featured ? 'text-gray-200' : 'text-ink-soft'}`}>
+                                                    {fitur}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="pt-2 mt-auto">
+                                    <a
+                                        href={getWhatsAppLink(paket)}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`group/btn relative overflow-hidden flex w-full items-center justify-between gap-3 rounded-full py-2 pl-6 pr-2 text-sm sm:text-base font-semibold shadow-md hover:shadow-xl transition-all duration-500 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary focus-visible:ring-offset-2 ${featured ? 'bg-bitara-primary text-bitara-so-dark' : 'bg-bitara-so-dark text-white'
+                                            }`}
+                                    >
+                                        <span aria-hidden="true" className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+                                        <span className="relative z-10">{pkg.cta}</span>
+                                        <span aria-hidden="true" className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover/btn:rotate-45 ${featured ? 'bg-white text-bitara-so-dark' : 'bg-bitara-primary text-white'}`}>
+                                            ↗
+                                        </span>
+                                    </a>
+                                </div>
+                            </motion.article>
+                        );
+                    })}
                 </motion.div>
             </div>
         </section>
     );
 };
 
-export default PaketSection;
+export default PaketSection;

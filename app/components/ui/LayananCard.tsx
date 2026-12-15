@@ -10,7 +10,7 @@ interface ServiceCardProps {
 const LayananCard = ({ icon, title, desc }: ServiceCardProps) => {
     return (
         <motion.div
-            className="group relative bg-white p-8 rounded-2xl text-left border transition-all duration-500 overflow-hidden hover:shadow-2xl"
+            className="group relative h-full bg-surface p-8 rounded-2xl text-left border transition-all duration-500 overflow-hidden hover:shadow-2xl"
             style={{
                 borderColor: toRgba(ACCENT, 0.18),
                 boxShadow: `0 2px 12px ${toRgba('#000', 0.04)}`
@@ -81,11 +81,11 @@ const LayananCard = ({ icon, title, desc }: ServiceCardProps) => {
                 </div>
             </div>
 
-            <h3 className="text-lg font-semibold text-gray-900 mb-2 relative z-10 transition-colors duration-300 group-hover:text-bitara-dark">
+            <h3 className="text-lg font-semibold text-ink mb-2 relative z-10 transition-colors duration-300 group-hover:text-bitara-dark">
                 {title}
             </h3>
 
-            <p className="text-gray-600 text-sm mb-4 relative z-10 transition-colors duration-300 group-hover:text-gray-700">
+            <p className="text-ink-soft text-sm mb-4 relative z-10 transition-colors duration-300 group-hover:text-ink-soft">
                 {desc}
             </p>
 

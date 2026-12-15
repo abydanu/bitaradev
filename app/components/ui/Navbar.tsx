@@ -4,19 +4,23 @@ import Image from 'next/image';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useRef, useCallback } from 'react';
+import type { Dictionary } from '@/app/i18n/dictionaries';
+import { useLanguage } from '../providers/LanguageProvider';
+import LanguageSwitcher from './LanguageSwitcher';
+import ThemeSwitcher from './ThemeSwitcher';
 
 interface NavLink {
-    label: string;
+    label: keyof Dictionary['nav']['links'];
     href: string;
 }
 
 const links: NavLink[] = [
-    { label: 'Beranda', href: '#' },
-    { label: 'Layanan', href: '#layanan' },
-    { label: 'Harga', href: '#harga' },
-    { label: 'Portofolio', href: '#portofolio' },
-    { label: 'Alur Kerja', href: '#alur-kerja' },
-    { label: 'Testimoni', href: '#testimoni' },
+    { label: 'home', href: '#' },
+    { label: 'services', href: '#layanan' },
+    { label: 'pricing', href: '#harga' },
+    { label: 'portfolio', href: '#portofolio' },
+    { label: 'process', href: '#alur-kerja' },
+    { label: 'testimonials', href: '#testimoni' },
 ];
 
 const primaryBottomLinks: NavLink[] = links.slice(0, 4);
@@ -78,6 +82,7 @@ const NavIcon = ({ href, active }: { href: string; active: boolean }) => {
 };
 
 const Navbar = () => {
+    const { t } = useLanguage();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeHref, setActiveHref] = useState('#');
@@ -194,18 +199,16 @@ const Navbar = () => {
 
     return (
         <>
-            <header
-                className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-                    scrolled
-                        ? 'bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm'
-                        : 'bg-transparent border-b border-transparent'
-                }`}
-            >
+            <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-5">
                 <nav
-                    aria-label="Navigasi utama"
-                    className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+                    aria-label={t.nav.mainLabel}
+                    className={`mx-auto rounded-full border backdrop-blur-xl transition-all duration-500 ${
+                        scrolled
+                            ? 'max-w-5xl xl:max-w-6xl bg-surface/85 border-bitara-primary/20 shadow-[0_12px_40px_-12px_rgba(58,171,219,0.45)]'
+                            : 'max-w-7xl bg-surface/50 border-line shadow-[0_4px_24px_-12px_rgba(58,171,219,0.25)]'
+                    }`}
                 >
-                    <div className="flex items-center justify-between gap-4 lg:gap-8 py-3 lg:py-4">
+                    <div className="flex items-center justify-between gap-3 py-2 pl-4 pr-2">
                         <a
                             href="#"
                             onClick={() => handleLinkClick('#')}
@@ -219,12 +222,12 @@ const Navbar = () => {
                                 className="shrink-0"
                                 priority
                             />
-                            <span className="text-lg sm:text-xl font-bold tracking-tight text-gray-900 whitespace-nowrap">
+                            <span className="text-lg sm:text-xl font-bold tracking-tight text-ink whitespace-nowrap">
                                 Bitara Dev
                             </span>
                         </a>
 
-                        <ul className="hidden lg:flex items-center gap-1 xl:gap-2">
+                        <ul className="hidden lg:flex items-center gap-0.5 rounded-full bg-bitara-primary/5 p-1">
                             {links.map((item) => {
                                 const isActive = activeHref === item.href;
 
@@ -234,29 +237,24 @@ const Navbar = () => {
                                             href={item.href}
                                             onClick={() => handleLinkClick(item.href)}
                                             aria-current={isActive ? 'location' : undefined}
-                                            className={`group relative inline-flex items-center px-3.5 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 focus-visible:ring-offset-2 ${
+                                            className={`relative isolate inline-flex items-center rounded-full px-3 xl:px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
                                                 isActive
-                                                    ? 'text-bitara-primary bg-bitara-primary/5'
-                                                    : 'text-gray-700 hover:text-bitara-primary hover:bg-gray-50'
+                                                    ? 'text-white'
+                                                    : 'text-ink-soft hover:text-bitara-primary hover:bg-surface'
                                             }`}
                                         >
-                                            <span>{item.label}</span>
+                                            <span>{t.nav.links[item.label]}</span>
 
-                                            {isActive ? (
+                                            {isActive && (
                                                 <motion.span
                                                     layoutId="desktop-nav-active"
                                                     aria-hidden="true"
-                                                    className="absolute left-3.5 right-3.5 bottom-1 h-0.5 bg-bitara-primary rounded-full"
+                                                    className="absolute inset-0 -z-10 rounded-full bg-bitara-so-dark"
                                                     transition={
                                                         prefersReducedMotion
                                                             ? { duration: 0 }
                                                             : { type: 'spring', stiffness: 380, damping: 32 }
                                                     }
-                                                />
-                                            ) : (
-                                                <span
-                                                    aria-hidden="true"
-                                                    className="absolute left-3.5 right-3.5 bottom-1 h-0.5 bg-bitara-primary rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200"
                                                 />
                                             )}
                                         </a>
@@ -265,19 +263,21 @@ const Navbar = () => {
                             })}
                         </ul>
 
-                        <div className="flex items-center shrink-0">
+                        <div className="flex items-center shrink-0 gap-1.5 sm:gap-2">
+                            <LanguageSwitcher />
+                            <ThemeSwitcher />
                             <a
                                 href={WHATSAPP_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="relative overflow-hidden inline-flex items-center justify-center gap-2 bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark text-white px-4 py-2 lg:px-5 lg:py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shadow-sm hover:shadow-md hover:brightness-105 active:scale-[0.98] transition-all duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 focus-visible:ring-offset-2"
+                                aria-label={t.nav.contact}
+                                className="group/btn relative overflow-hidden inline-flex items-center gap-2.5 rounded-full bg-bitara-so-dark py-1 pl-1 pr-1 sm:py-1.5 sm:pl-4 sm:pr-1.5 text-xs sm:text-sm font-semibold text-white whitespace-nowrap shadow-md hover:shadow-xl transition-all duration-500 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary focus-visible:ring-offset-2"
                             >
-                                <span
-                                    aria-hidden="true"
-                                    className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12"
-                                />
-                                <SupportAgentIcon fontSize="small" className="relative z-10 shrink-0" aria-hidden="true" />
-                                <span className="relative z-10">Hubungi Kami</span>
+                                <span aria-hidden="true" className="absolute inset-y-0 -left-full w-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+                                <span className="relative z-10 hidden sm:inline">{t.nav.contact}</span>
+                                <span aria-hidden="true" className="relative z-10 flex size-7 sm:size-8 items-center justify-center rounded-full bg-bitara-primary text-white transition-transform duration-300 group-hover/btn:rotate-12">
+                                    <SupportAgentIcon fontSize="small" />
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -285,8 +285,8 @@ const Navbar = () => {
             </header>
 
             <nav
-                aria-label="Navigasi aplikasi mobile"
-                className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-gray-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)] sm:bottom-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-lg sm:rounded-2xl sm:border sm:border-gray-200/80 sm:shadow-xl sm:pb-0"
+                aria-label={t.nav.mobileLabel}
+                className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-lg rounded-[1.75rem] border border-white/10 bg-bitara-so-dark/95 backdrop-blur-xl shadow-[0_16px_40px_-12px_rgba(0,0,0,0.45)] lg:hidden"
             >
                 <ul className="grid grid-cols-5 items-center h-16 px-1.5 sm:px-2">
                     {primaryBottomLinks.map((item) => {
@@ -298,17 +298,17 @@ const Navbar = () => {
                                     href={item.href}
                                     onClick={() => handleLinkClick(item.href)}
                                     aria-current={isActive ? 'location' : undefined}
-                                    className={`relative flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
+                                    className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
                                         isActive
-                                            ? 'text-bitara-primary'
-                                            : 'text-gray-700/80 hover:text-bitara-primary hover:bg-gray-50'
+                                            ? 'text-bitara-so-dark'
+                                            : 'text-gray-400 hover:text-white'
                                     }`}
                                 >
                                     {isActive && (
                                         <motion.span
                                             layoutId="bottom-nav-active-bg"
                                             aria-hidden="true"
-                                            className="absolute inset-x-1.5 inset-y-1 bg-bitara-primary/10 rounded-xl -z-10"
+                                            className="absolute inset-x-0.5 inset-y-0 -z-10 rounded-2xl bg-bitara-primary"
                                             transition={
                                                 prefersReducedMotion
                                                     ? { duration: 0 }
@@ -318,7 +318,7 @@ const Navbar = () => {
                                     )}
                                     <NavIcon href={item.href} active={isActive} />
                                     <span className="mt-1 text-[11px] leading-none font-semibold tracking-tight whitespace-nowrap truncate max-w-full">
-                                        {item.label}
+                                        {t.nav.links[item.label]}
                                     </span>
                                 </a>
                             </li>
@@ -332,18 +332,18 @@ const Navbar = () => {
                             onClick={() => setOpen((prev) => !prev)}
                             aria-expanded={open}
                             aria-controls="mobile-bottom-sheet"
-                            aria-label={open ? 'Tutup menu lainnya' : 'Buka menu lainnya'}
-                            className={`relative flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
+                            aria-label={open ? t.nav.closeMore : t.nav.openMore}
+                            className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
                                 open || isSheetSectionActive
-                                    ? 'text-bitara-primary'
-                                    : 'text-gray-700/80 hover:text-bitara-primary hover:bg-gray-50'
+                                    ? 'text-bitara-so-dark'
+                                    : 'text-gray-400 hover:text-white'
                             }`}
                         >
                             {(open || isSheetSectionActive) && (
                                 <motion.span
                                     layoutId="bottom-nav-active-bg"
                                     aria-hidden="true"
-                                    className="absolute inset-x-1.5 inset-y-1 bg-bitara-primary/10 rounded-xl -z-10"
+                                    className="absolute inset-x-0.5 inset-y-0 -z-10 rounded-2xl bg-bitara-primary"
                                     transition={
                                         prefersReducedMotion
                                             ? { duration: 0 }
@@ -376,7 +376,7 @@ const Navbar = () => {
                                 )}
                             </svg>
                             <span className="mt-1 text-[11px] leading-none font-semibold tracking-tight whitespace-nowrap">
-                                Lainnya
+                                {t.nav.more}
                             </span>
                         </button>
                     </li>
@@ -400,11 +400,11 @@ const Navbar = () => {
                             id="mobile-bottom-sheet"
                             role="dialog"
                             aria-modal="true"
-                            aria-label="Menu navigasi lainnya"
-                            className="fixed bottom-0 inset-x-0 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-lg sm:bottom-4 bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl z-50 lg:hidden border-t sm:border border-gray-100 overflow-hidden pb-[env(safe-area-inset-bottom)]"
-                            initial={prefersReducedMotion ? { opacity: 0 } : { y: '100%' }}
+                            aria-label={t.nav.sheetLabel}
+                            className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-lg overflow-hidden rounded-[1.75rem] border border-bitara-primary/20 bg-surface shadow-2xl lg:hidden"
+                            initial={prefersReducedMotion ? { opacity: 0 } : { y: '110%' }}
                             animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
-                            exit={prefersReducedMotion ? { opacity: 0 } : { y: '100%' }}
+                            exit={prefersReducedMotion ? { opacity: 0 } : { y: '110%' }}
                             transition={
                                 prefersReducedMotion
                                     ? { duration: 0.15 }
@@ -412,12 +412,12 @@ const Navbar = () => {
                             }
                         >
                             <div className="pt-3 pb-1 flex justify-center" aria-hidden="true">
-                                <span className="w-10 h-1 rounded-full bg-gray-200" />
+                                <span className="w-10 h-1 rounded-full bg-line" />
                             </div>
 
-                            <div className="flex items-center justify-between px-6 py-3 border-b border-gray-100">
-                                <span className="text-base font-bold text-gray-900">
-                                    Menu Lainnya
+                            <div className="flex items-center justify-between px-6 py-3 border-b border-line">
+                                <span className="text-base font-bold text-ink">
+                                    {t.nav.moreTitle}
                                 </span>
                                 <button
                                     ref={closeButtonRef}
@@ -426,8 +426,8 @@ const Navbar = () => {
                                         setOpen(false);
                                         moreButtonRef.current?.focus();
                                     }}
-                                    aria-label="Tutup menu lainnya"
-                                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-gray-200 text-gray-700 hover:text-gray-900 hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40"
+                                    aria-label={t.nav.closeMore}
+                                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-line text-ink-soft hover:text-ink hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40"
                                 >
                                     <svg
                                         width="18"
@@ -465,12 +465,12 @@ const Navbar = () => {
                                             className={`flex items-center justify-between px-4 py-3.5 min-h-12 rounded-2xl text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
                                                 isActive
                                                     ? 'bg-bitara-primary/10 text-bitara-primary'
-                                                    : 'text-gray-700 hover:text-bitara-primary hover:bg-gray-50'
+                                                    : 'text-ink-soft hover:text-bitara-primary hover:bg-surface-muted'
                                             }`}
                                         >
                                             <span className="inline-flex items-center gap-3">
                                                 <NavIcon href={item.href} active={isActive} />
-                                                <span>{item.label}</span>
+                                                <span>{t.nav.links[item.label]}</span>
                                             </span>
                                             {isActive && (
                                                 <span
@@ -490,4 +490,4 @@ const Navbar = () => {
     );
 };
 
-export default Navbar;
+export default Navbar;

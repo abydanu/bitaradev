@@ -3,15 +3,23 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Computer, ThumbUp, WorkHistory } from '@mui/icons-material';
 import Counter from '@/app/utils/counter';
+import { useLanguage } from '../providers/LanguageProvider';
 
 const StatisticSection = () => {
     const prefersReducedMotion = useReducedMotion();
+    const { t } = useLanguage();
+
+    const stats = [
+        { Icon: Computer, to: 10, suffix: '+', label: t.stats.projects },
+        { Icon: ThumbUp, to: 98, suffix: '%', label: t.stats.satisfaction },
+        { Icon: WorkHistory, to: 2, suffix: '', label: t.stats.experience },
+    ];
 
     return (
-        <section aria-label="Statistik pencapaian Bitara Dev" className="relative z-10 my-8 sm:my-12">
+        <section aria-label={t.stats.label} className="relative z-10 my-8 sm:my-12">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div
-                    className="bg-white rounded-2xl border border-bitara-primary/15 shadow-lg shadow-bitara-primary/5 overflow-hidden"
+                    className="relative isolate overflow-hidden rounded-2xl bg-bitara-so-dark shadow-[0_30px_70px_-30px_rgba(58,171,219,0.7)]"
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{
@@ -20,59 +28,26 @@ const StatisticSection = () => {
                     }}
                     viewport={{ once: true, amount: 0.2 }}
                 >
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-1/2 top-[55%] -z-10 aspect-square w-[130%] -translate-x-1/2 rounded-full border-t border-bitara-primary/60 bg-linear-to-b from-bitara-primary/30 to-transparent to-15%"
+                    />
                     <dl className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-bitara-primary/10">
-                        <div className="flex items-center md:justify-center gap-4 sm:gap-5 px-6 py-5 sm:py-6 md:px-8 md:py-8">
-                            <div
-                                className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-blue-50 border border-bitara-primary/15 rounded-xl shrink-0"
-                                aria-hidden="true"
-                            >
-                                <Computer className="text-bitara-primary" fontSize="small" />
-                            </div>
-                            <div className="min-w-0 text-left">
-                                <dd className="text-2xl sm:text-4xl font-bold tracking-tight text-bitara-primary leading-none tabular-nums">
-                                    <Counter to={10} />
-                                    <span className="ml-0.5">+</span>
-                                </dd>
-                                <dt className="mt-1.5 text-gray-600 text-sm font-medium leading-snug">
-                                    Proyek Selesai
+                        {stats.map(({ Icon, to, suffix, label }) => (
+                            <div key={label} className="flex items-center md:justify-center gap-4 sm:gap-5 px-6 py-5 sm:py-6 md:px-8 md:py-8">
+                                <dt
+                                    className="flex items-center gap-2 text-sm font-medium text-white"
+                                    aria-hidden="true"
+                                >
+                                    <Icon className="text-bitara-primary" fontSize="small" aria-hidden="true" />
+                                    {label}
                                 </dt>
-                            </div>
-                        </div>
-
-                        <div className="flex items-center md:justify-center gap-4 sm:gap-5 px-6 py-5 sm:py-6 md:px-8 md:py-8">
-                            <div
-                                className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-blue-50 border border-bitara-primary/15 rounded-xl shrink-0"
-                                aria-hidden="true"
-                            >
-                                <ThumbUp className="text-bitara-primary" fontSize="small" />
-                            </div>
-                            <div className="min-w-0 text-left">
-                                <dd className="text-2xl sm:text-4xl font-bold tracking-tight text-bitara-primary leading-none tabular-nums">
-                                    <Counter to={98} />
-                                    <span className="ml-0.5">%</span>
+                                <dd className="text-2xl sm:text-4xl font-bold tracking-tight leading-none tabular-nums text-white">
+                                    <Counter to={to} />
+                                    <span className="text-bitara-primary">{suffix}</span>
                                 </dd>
-                                <dt className="mt-1.5 text-gray-600 text-sm font-medium leading-snug">
-                                    Kepuasan Klien
-                                </dt>
                             </div>
-                        </div>
-
-                        <div className="flex items-center md:justify-center gap-4 sm:gap-5 px-6 py-5 sm:py-6 md:px-8 md:py-8">
-                            <div
-                                className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center bg-blue-50 border border-bitara-primary/15 rounded-xl shrink-0"
-                                aria-hidden="true"
-                            >
-                                <WorkHistory className="text-bitara-primary" fontSize="small" />
-                            </div>
-                            <div className="min-w-0 text-left">
-                                <dd className="text-2xl sm:text-4xl font-bold tracking-tight text-bitara-primary leading-none tabular-nums">
-                                    <Counter to={2} />
-                                </dd>
-                                <dt className="mt-1.5 text-gray-600 text-sm font-medium leading-snug">
-                                    Tahun Pengalaman
-                                </dt>
-                            </div>
-                        </div>
+                        ))}
                     </dl>
                 </motion.div>
             </div>
@@ -80,4 +55,4 @@ const StatisticSection = () => {
     );
 };
 
-export default StatisticSection;
+export default StatisticSection;

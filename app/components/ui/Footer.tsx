@@ -1,3 +1,5 @@
+'use client';
+
 import {
     Email,
     Phone,
@@ -7,12 +9,13 @@ import {
     PhoneIphone
 } from '@mui/icons-material';
 import Image from 'next/image';
+import { useLanguage } from '../providers/LanguageProvider';
 
 const services = [
-    { label: 'Desain Web', Icon: DesignServices },
-    { label: 'Pengembangan Web', Icon: Code },
-    { label: 'Pengembangan Aplikasi', Icon: PhoneIphone },
-    { label: 'E-Commerce', Icon: ShoppingCart },
+    { key: 'design' as const, Icon: DesignServices },
+    { key: 'web' as const, Icon: Code },
+    { key: 'app' as const, Icon: PhoneIphone },
+    { key: 'ecommerce' as const, Icon: ShoppingCart },
 ];
 
 const contacts = [
@@ -48,6 +51,9 @@ const socials = [
 ];
 
 const Footer = () => {
+    const { t } = useLanguage();
+    const f = t.footer;
+
     return (
         <footer className="relative isolate overflow-hidden rounded-t-4xl md:rounded-t-[3rem] bg-linear-to-tl from-bitara-so-dark to-bitara-5 text-gray-300">
             <div
@@ -58,7 +64,7 @@ const Footer = () => {
             <div className="max-w-7xl md:max-w-9/12 mx-auto px-6 pt-16 md:pt-20">
                 <div className="flex flex-col items-start gap-8 pb-16 lg:flex-row lg:items-end lg:justify-between">
                     <h2 className="max-w-xl text-3xl md:text-5xl font-bold leading-tight tracking-tight text-white">
-                        Punya ide? <span className="text-bitara-primary">Mari kita wujudkan.</span>
+                        {f.headline} <span className="text-bitara-primary">{f.headlineHighlight}</span>
                     </h2>
                     <a
                         href="https://wa.me/6283136863620"
@@ -66,7 +72,7 @@ const Footer = () => {
                         rel="noopener noreferrer"
                         className="group inline-flex shrink-0 items-center gap-4 rounded-full bg-bitara-primary py-2 pl-6 pr-2 font-semibold text-bitara-so-dark"
                     >
-                        Mulai Konsultasi
+                        {f.cta}
                         <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-white transition-transform group-hover:rotate-45">
                             ↗
                         </span>
@@ -82,24 +88,24 @@ const Footer = () => {
                             </h3>
                         </div>
                         <p className="max-w-sm text-sm leading-relaxed text-gray-400">
-                            Bitara Dev adalah agensi digital premier yang berfokus pada pembuatan solusi web yang kreatif dan efektif untuk membantu bisnis Anda tumbuh dan berkembang di era digital.
+                            {f.about}
                         </p>
                     </div>
 
                     <div className="lg:col-span-3">
-                        <h4 className="mb-5 text-sm font-semibold text-white">Layanan Kami</h4>
+                        <h4 className="mb-5 text-sm font-semibold text-white">{f.servicesTitle}</h4>
                         <ul className="space-y-3">
-                            {services.map(({ label, Icon }) => (
-                                <li key={label} className="flex items-center gap-3 text-sm text-gray-400">
+                            {services.map(({ key, Icon }) => (
+                                <li key={key} className="flex items-center gap-3 text-sm text-gray-400">
                                     <Icon className="text-blue-400" fontSize="small" />
-                                    {label}
+                                    {f.services[key]}
                                 </li>
                             ))}
                         </ul>
                     </div>
 
                     <div className="lg:col-span-4">
-                        <h4 className="mb-2 text-sm font-semibold text-white">Hubungi Kami</h4>
+                        <h4 className="mb-2 text-sm font-semibold text-white">{f.contactTitle}</h4>
                         <ul className="divide-y divide-white/10">
                             {contacts.map(({ label, value, href, Icon }) => (
                                 <li key={label}>
@@ -118,7 +124,7 @@ const Footer = () => {
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-white/10 py-8 md:flex-row md:items-center md:justify-between">
-                    <p className="text-sm font-semibold text-bitara-primary">Mendukung Pembayaran</p>
+                    <p className="text-sm font-semibold text-bitara-primary">{f.payments}</p>
                     <ul className="flex flex-wrap gap-2">
                         {payments.map(({ alt, src }) => (
                             <li key={alt} className="flex h-11 w-16 items-center justify-center rounded-lg bg-white px-2">
@@ -130,7 +136,7 @@ const Footer = () => {
 
                 <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 md:flex-row">
                     <p className="text-sm text-gray-500">
-                        © {new Date().getFullYear()} Bitara Dev. All Rights Reserved.
+                        © {new Date().getFullYear()} Bitara Dev. {f.rights}
                     </p>
                     <div className="flex gap-3">
                         {socials.map(({ label, href, path }) => (
@@ -161,4 +167,4 @@ const Footer = () => {
     );
 };
 
-export default Footer;
+export default Footer;

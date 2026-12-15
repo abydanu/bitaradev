@@ -11,47 +11,50 @@ import BuildIcon from '@mui/icons-material/Build';
 import { AccessTimeFilled, ElectricBolt, VerifiedUser } from '@mui/icons-material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CallIcon from '@mui/icons-material/Call';
+import { useLanguage } from '../providers/LanguageProvider';
 
 const LayananSection = () => {
     const prefersReducedMotion = useReducedMotion();
+    const { t } = useLanguage();
+    const s = t.services;
 
     const bottomItems = [
-        { icon: <VerifiedUser className="text-bitara-primary text-2xl shrink-0" />, text: 'Jaminan Keamanan' },
-        { icon: <CheckCircleIcon className="text-bitara-primary text-2xl shrink-0" />, text: 'Garansi Kualitas' },
-        { icon: <AccessTimeFilled className="text-bitara-primary text-2xl shrink-0" />, text: 'Pengerjaan Tepat Waktu' },
-        { icon: <CallIcon className="text-bitara-primary text-2xl shrink-0" />, text: 'Dukungan 24/7' },
+        { icon: <VerifiedUser className="text-bitara-primary text-2xl shrink-0" />, text: s.guarantees.security },
+        { icon: <CheckCircleIcon className="text-bitara-primary text-2xl shrink-0" />, text: s.guarantees.quality },
+        { icon: <AccessTimeFilled className="text-bitara-primary text-2xl shrink-0" />, text: s.guarantees.onTime },
+        { icon: <CallIcon className="text-bitara-primary text-2xl shrink-0" />, text: s.guarantees.support },
     ];
 
     const services = [
         {
             icon: <LanguageIcon className="text-bitara-primary text-3xl" />,
-            title: 'Website Company Profile',
-            desc: 'Website profesional untuk memperkenalkan bisnis Anda kepada dunia. Ideal untuk UMKM dan perusahaan yang ingin tampil elegan.',
+            title: s.items.companyProfile.title,
+            desc: s.items.companyProfile.desc,
         },
         {
             icon: <ShoppingCartIcon className="text-bitara-primary text-3xl" />,
-            title: 'Toko Online (E-Commerce)',
-            desc: 'Bangun toko online lengkap dengan sistem pembayaran terintegrasi, termasuk QRIS, transfer bank, dan berbagai metode lain.',
+            title: s.items.ecommerce.title,
+            desc: s.items.ecommerce.desc,
         },
         {
             icon: <SmartphoneIcon className="text-bitara-primary text-3xl" />,
-            title: 'Aplikasi Mobile Android & iOS',
-            desc: 'Aplikasi user-friendly untuk menjangkau pelanggan lewat smartphone. Dibuat khusus sesuai kebutuhan bisnis Anda.',
+            title: s.items.mobile.title,
+            desc: s.items.mobile.desc,
         },
         {
             icon: <SearchIcon className="text-bitara-primary text-3xl" />,
-            title: 'Optimasi SEO',
-            desc: 'Naikkan peringkat website Anda di Google dengan strategi SEO yang terfokus pada kata kunci dan target pasar Indonesia.',
+            title: s.items.seo.title,
+            desc: s.items.seo.desc,
         },
         {
             icon: <StorageIcon className="text-bitara-primary text-3xl" />,
-            title: 'Pengembangan Sistem Informasi',
-            desc: 'Bangun sistem informasi custom untuk manajemen bisnis Anda — dari HR, CRM, hingga ERP skala kecil dan menengah.',
+            title: s.items.systems.title,
+            desc: s.items.systems.desc,
         },
         {
             icon: <BuildIcon className="text-bitara-primary text-3xl" />,
-            title: 'Jasa Maintenance Website',
-            desc: 'Kami bantu merawat website agar tetap cepat, aman, dan selalu up-to-date dengan teknologi terbaru.',
+            title: s.items.maintenance.title,
+            desc: s.items.maintenance.desc,
         },
     ];
 
@@ -107,32 +110,26 @@ const LayananSection = () => {
                         ease: [0.16, 1, 0.3, 1],
                     }}
                     viewport={{ once: true, amount: 0.2 }}
-                    className="max-w-2xl mx-auto text-center mb-12 sm:mb-14 lg:mb-16"
+                    className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end"
                 >
-                    <motion.div
-                        className="inline-flex items-center gap-2 bg-blue-50 border border-bitara-primary/15 text-bitara-primary px-3.5 py-1.5 rounded-full text-sm font-medium"
-                        animate={{ y: [0, -6, 0] }}
-                        transition={{
-                            duration: 2,
-                            ease: "easeInOut",
-                            repeat: Infinity,
-                            repeatType: "mirror"
-                        }}
-                    >
-                        <ElectricBolt fontSize='small' className="shrink-0" aria-hidden="true" />
-                        <span className='text-xs sm:text-sm font-semibold tracking-tight text-bitara-5'>Layanan Kami</span>
-                    </motion.div>
+                    <div className="lg:col-span-7">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-bitara-primary/20 bg-surface/70 py-1 pl-1 pr-4">
+                        <span className="flex size-7 items-center justify-center rounded-full bg-bitara-so-dark text-white">
+                            <ElectricBolt sx={{ fontSize: 15 }} aria-hidden="true" />
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold tracking-tight text-brand-ink">{s.badge}</span>
+                    </div>
 
-                    <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-gray-900 leading-[1.18] [text-balance]">
+                    <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-[-0.035em] text-ink leading-[1.08] [text-balance]">
                         <span className="bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark bg-clip-text text-transparent">
-                            Solusi Digital
+                            {s.titleHighlight}
                         </span>{' '}
-                        Premium untuk Bisnis Anda
+                        {s.titleAfter}
                     </h2>
+                    </div>
 
-                    <p className="mt-4 text-[15px] sm:text-base lg:text-lg text-gray-600 leading-relaxed">
-                        Kami menyediakan berbagai layanan digital inovatif dan berkualitas tinggi
-                        untuk membantu bisnis Anda berkembang dan sukses di era digital.
+                    <p className="max-w-md text-[15px] sm:text-lg text-ink-soft leading-relaxed lg:col-span-5 lg:justify-self-end">
+                        {s.description}
                     </p>
                 </motion.div>
 
@@ -145,7 +142,7 @@ const LayananSection = () => {
                 >
                     {services.map((service, index) => (
                         <motion.div
-                            key={service.title || index}
+                            key={index}
                             variants={cardVariants}
                             className="h-full"
                         >
@@ -162,28 +159,23 @@ const LayananSection = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.1 }}
-                    className="mt-12 lg:mt-14 pt-10 lg:pt-12 border-t border-gray-200/70"
+                    className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4"
                 >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5">
-                        {bottomItems.map((item, index) => (
-                            <motion.div
-                                key={item.text || index}
-                                custom={index}
-                                variants={bottomItemVariants}
-                                className="flex items-center gap-3.5 bg-white border px-5 py-3.5 sm:py-4 rounded-xl shadow-sm text-left"
-                                style={{ borderColor: 'rgba(0, 119, 255, 0.15)' }}
-                            >
-                                {item.icon}
-                                <span className="text-gray-700 font-medium text-sm leading-snug">
-                                    {item.text}
-                                </span>
-                            </motion.div>
-                        ))}
-                    </div>
+                    {bottomItems.map((item, index) => (
+                        <motion.div
+                            key={index}
+                            custom={index}
+                            variants={bottomItemVariants}
+                            className="flex items-center gap-3 bg-bitara-so-dark px-6 py-5"
+                        >
+                            {item.icon}
+                            <span className="text-sm font-medium leading-snug text-white">{item.text}</span>
+                        </motion.div>
+                    ))}
                 </motion.div>
             </div>
         </section>
     );
 };
 
-export default LayananSection;
+export default LayananSection;

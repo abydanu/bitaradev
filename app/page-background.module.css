@@ -4,14 +4,16 @@
  */
 
 .background {
+  --base: #ffffff;
+  --edge: #ffffff;
   position: absolute;
   inset: 0;
   z-index: -10;
   overflow: hidden;
   pointer-events: none;
-  background-color: #ffffff;
+  background-color: var(--base);
   background-image: linear-gradient(180deg,
-    #ffffff 0,
+    var(--base) 0,
     rgba(58, 171, 219, 0.07) 40rem,
     rgba(58, 171, 219, 0.03) 50%,
     rgba(58, 171, 219, 0.08) 100%);
@@ -43,8 +45,8 @@
     rgba(58, 171, 219, calc(var(--fill) * 0.3)) 9rem,
     rgba(58, 171, 219, 0) 26rem);
   box-shadow:
-    inset 0 2px 0 #ffffff,
-    inset 0 18px 36px -18px #ffffff,
+    inset 0 2px 0 var(--edge),
+    inset 0 18px 36px -18px var(--edge),
     0 -1px 0 rgba(58, 171, 219, 0.45),
     0 -24px 70px -12px rgba(58, 171, 219, var(--glow));
 }
@@ -77,4 +79,10 @@
     radial-gradient(60% 70% at 85% 0%, rgba(58, 171, 219, 0.24), transparent 70%);
   -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent);
   mask-image: linear-gradient(180deg, #000 30%, transparent);
+}
+
+/* Tema gelap: dasar navy, tepi busur meredup ke warna dasar */
+:global(:root[data-theme="dark"]) .background {
+  --base: #060e1d;
+  --edge: #060e1d;
 }

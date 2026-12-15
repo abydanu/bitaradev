@@ -2,9 +2,12 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { PortfolioItem } from '@/app/data/portofolioData';
+import { useLanguage } from '../providers/LanguageProvider';
 
 const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
     const [isHovered, setIsHovered] = useState(false);
+    const { t } = useLanguage();
+    const { title, description } = t.portfolio.items[item.key];
 
     return (
         <motion.div
@@ -20,7 +23,7 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
             >
                 <Image
                     src={item.image}
-                    alt={item.title}
+                    alt={title}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -53,7 +56,7 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
                     transition={{ duration: 0.4, delay: 0.1 }}
                 >
                     <span className="inline-block px-2 py-1 bg-bitara-primary/30 backdrop-blur-md rounded-full text-[12px] text-white font-bold border border-bitara-secondary/40">
-                        {item.category}
+                        {t.portfolio.categories[item.category]}
                     </span>
                 </motion.div>
 
@@ -64,7 +67,7 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
                         transition={{ duration: 0.4, delay: 0.15 }}
                     >
                         <h3 className="text-xl md:text-2xl font-bold text-white leading-tight inline-block relative">
-                            {item.title}
+                            {title}
                             <motion.span
                                 className="absolute left-0 -bottom-1 h-1 bg-white rounded-full"
                                 initial={{ width: 0 }}
@@ -80,22 +83,22 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
                         animate={isHovered ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
                         transition={{ duration: 0.4, delay: 0.2 }}
                     >
-                        {item.description}
+                        {description}
                     </motion.p>
 
                     <motion.a
-                        className="relative overflow-hidden bg-linear-to-r from-bitara-primary via-bitara-primary to-bitara-dark text-white px-6 py-2.5 rounded-lg font-semibold hover:shadow-xl transition-all duration-500 group/btn shadow-md inline-flex items-center"
+                        className="group/btn relative overflow-hidden flex w-full items-center justify-between gap-3 rounded-full py-2 pl-6 pr-2 bg-bitara-so-dark text-sm sm:text-base font-semibold shadow-md hover:shadow-xl transition-all duration-500 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary focus-visible:ring-offset-2"
                         initial={{ y: 20, opacity: 0 }}
                         animate={isHovered ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
                         transition={{ duration: 0.4 }}
                         href={item.link}
                         target='_blank'
                     >
-                        <div className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12"></div>
-                        Lihat Detail
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                        </svg>
+                        <span aria-hidden="true" className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+                        <span className="relative z-10">{t.portfolio.viewDetail}</span>
+                        <span aria-hidden="true" className="relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover/btn:rotate-45 text-white bg-bitara-primary">
+                            ↗
+                        </span>
                     </motion.a>
                 </div>
             </motion.div>
@@ -103,4 +106,4 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
     );
 };
 
-export default PortofolioCard;
+export default PortofolioCard;
