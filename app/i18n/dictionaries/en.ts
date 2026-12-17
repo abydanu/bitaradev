@@ -189,6 +189,13 @@ export const en: Dictionary = {
         titleAfter: 'that inspire',
         description: 'A selection of our best work, showing the craft and creativity we bring to every client project.',
         viewDetail: 'View Details',
+        pagination: {
+            label: 'Portfolio pagination',
+            previous: 'Previous',
+            next: 'Next',
+            page: 'Page {page}',
+            summary: 'Showing {from}–{to} of {total} projects',
+        },
         categories: {
             all: 'All Projects',
             companyProfile: 'Company Profile',
@@ -219,6 +226,22 @@ export const en: Dictionary = {
             housing: {
                 title: 'Housing Development Website',
                 description: 'A property website showing the development, house types, prices and offers in a visual, responsive and accessible way.',
+            },
+            rentCar2: {
+                title: 'Car Rental Website',
+                description: 'A car rental website with a clear presentation of services, fleet, and easy contact for bookings.',
+            },
+            clinic: {
+                title: 'Clinic Management System',
+                description: 'A web-based system for managing patient records, appointments, and clinic operations efficiently.',
+            },
+            travel: {
+                title: 'Travel Agency Website',
+                description: 'A travel agency website showcasing tour packages, destinations, and booking options for travelers.',
+            },
+            contractor: {
+                title: 'Construction Contractor Website',
+                description: 'A professional website for a construction company, highlighting projects, services, and client testimonials.',
             },
         },
     },

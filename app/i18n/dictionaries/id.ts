@@ -188,6 +188,13 @@ export const id = {
         titleAfter: 'yang menginspirasi',
         description: 'Lihat beberapa proyek terbaik kami yang menunjukkan keahlian dan kreativitas yang kami bawa ke setiap proyek klien.',
         viewDetail: 'Lihat Detail',
+        pagination: {
+            label: 'Navigasi halaman portofolio',
+            previous: 'Sebelumnya',
+            next: 'Berikutnya',
+            page: 'Halaman {page}',
+            summary: 'Menampilkan {from}–{to} dari {total} proyek',
+        },
         categories: {
             all: 'Semua Proyek',
             companyProfile: 'Company Profile',
@@ -218,6 +225,22 @@ export const id = {
             housing: {
                 title: 'Website Promosi Perumahan',
                 description: 'Website promosi properti untuk menampilkan informasi perumahan, tipe rumah, harga, dan promo secara visual, responsif, dan mudah diakses oleh calon pembeli.',
+            },
+            rentCar2: {
+                title: 'Website Rental Mobil',
+                description: 'Website rental mobil berbasis CMS untuk menampilkan layanan, daftar mobil, harga sewa, dan informasi kontak secara profesional dan mudah diakses.',
+            },
+            clinic: {
+                title: 'Website Klinik Kesehatan',
+                description: 'Website klinik kesehatan yang menampilkan layanan medis, profil dokter, jadwal praktik, dan informasi kontak untuk memudahkan pasien dalam mengakses layanan kesehatan.',
+            },
+            travel: {
+                title: 'Website Travel & Tour',
+                description: 'Website travel & tour yang menampilkan paket wisata, harga, galeri foto, dan formulir pemesanan untuk memudahkan pelanggan merencanakan perjalanan mereka.',
+            },
+            contractor: {
+                title: 'Website Kontraktor Bangunan',
+                description: 'Website kontraktor bangunan yang menampilkan portofolio proyek, layanan konstruksi, testimoni klien, dan informasi kontak untuk menarik calon klien.',
             },
         },
     },
