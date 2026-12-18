@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     siteName: "Bitara Dev",
     images: [
       {
-        url: "https://bitaradev.web.id/og-image.jpeg",
+        url: "https://bitaradev.web.id/og-image.png",
         width: 1200,
         height: 630,
         alt: "Bitara Dev - Jasa Pembuatan Website Profesional Indonesia",
@@ -69,8 +69,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bitara Dev - Jasa Pembuatan Website Profesional",
     description: "Wujudkan impian digitalmu! Website profesional dengan harga terjangkau. Proses cepat, hasil berkualitas.",
-    images: ["https://bitaradev.web.id/og-image.jpeg"],
-    creator: "@bitaradev", 
+    images: ["https://bitaradev.web.id/og-image.png"],
+    creator: "@bitaradev",
   },
   alternates: {
     canonical: "https://bitaradev.web.id",
@@ -143,4 +143,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+}

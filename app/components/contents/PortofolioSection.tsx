@@ -54,7 +54,6 @@ const PortfolioSection: React.FC = () => {
 
     const goToPage = (target: number) => {
         setPage(Math.min(Math.max(target, 1), totalPages));
-        // Jika user sudah scroll melewati bar filter, kembalikan ke awal daftar.
         const top = listTopRef.current;
         if (top && top.getBoundingClientRect().top < 0) {
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

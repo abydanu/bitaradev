@@ -8,7 +8,7 @@ export interface PaketTier {
 
 /** Nama, deskripsi, fitur, dan teks tombol ada di app/i18n/dictionaries. */
 export const paketHarga: PaketTier[] = [
-    { id: 'companyProfile', harga: 450_000 },
+    { id: 'companyProfile', harga: 1_200_000 },
     { id: 'ecommerce', harga: 8_000_000 },
     { id: 'custom', harga: null },
 ];
