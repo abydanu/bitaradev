@@ -90,6 +90,12 @@ export default function RootLayout({
   return (
     <html lang="id" data-theme="light" suppressHydrationWarning>
       <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P7HRW75X"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <meta name="google-site-verification" content="ymvREDUPX7ttvHXb48m2IH8jdVYhoQ5Rq01xdyV9hEQ" />
         <script
