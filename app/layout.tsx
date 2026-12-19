@@ -20,73 +20,67 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
-  title: "Bitara Dev - Jasa Pembuatan Website Profesional & Terjangkau di Indonesia",
-  description: "Jasa pembuatan website profesional, cepat, dan terjangkau di Madiun, Jember, Surabaya, dan seluruh Indonesia. Solusi digital untuk UMKM, bisnis, dan pribadi dengan harga bersahabat.",
-  keywords: [
-    "jasa pembuatan website",
-    "jasa web design Indonesia",
-    "pembuatan website murah",
-    "jasa website Madiun",
-    "jasa website Jember",
-    "jasa website Kediri",
-    "jasa website Surabaya",
-    "jasa website Jawa Timur",
-    "web developer Indonesia",
-    "jasa bikin website UMKM",
-    "website profesional murah",
-    "jasa website toko online",
-    "jasa landing page",
-    "web development Indonesia",
-    "bitara dev"
-  ],
+  metadataBase: new URL("https://bitaradev.web.id"),
+
+  title: {
+    default: "Jasa Pembuatan Website & Software Development | Bitara Dev",
+    template: "%s | Bitara Dev",
+  },
+
+  description:
+    "Bitara Dev menyediakan jasa pembuatan website, web application, dan solusi software untuk bisnis, UMKM, serta kebutuhan personal. Melayani seluruh Indonesia secara online.",
+
+  applicationName: "Bitara Dev",
   authors: [{ name: "Bitara Dev" }],
   creator: "Bitara Dev",
   publisher: "Bitara Dev",
+
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
+
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://bitaradev.web.id",
-    title: "Bitara Dev - Jasa Pembuatan Website Profesional & Terjangkau",
-    description: "Wujudkan impian digitalmu! Website profesional mulai dari harga terjangkau. Proses cepat, hasil berkualitas. Melayani seluruh Indonesia - Madiun, Jember, Surabaya & sekitarnya. Hubungi kami sekarang!",
+    url: "https://bitaradev.web.id/",
     siteName: "Bitara Dev",
+    title: "Bitara Dev - Jasa Pembuatan Website & Software Development",
+    description:
+      "Solusi digital untuk bisnis dan UMKM. Jasa pembuatan website, web application, dan software development dengan layanan online seluruh Indonesia.",
     images: [
       {
-        url: "https://bitaradev.web.id/og-image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Bitara Dev - Jasa Pembuatan Website Profesional Indonesia",
-        type: "image/jpeg",
+        alt: "Bitara Dev - Website Development dan Digital Solutions",
+        type: "image/png",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Bitara Dev - Jasa Pembuatan Website Profesional",
-    description: "Wujudkan impian digitalmu! Website profesional dengan harga terjangkau. Proses cepat, hasil berkualitas.",
-    images: ["https://bitaradev.web.id/og-image.png"],
-    creator: "@bitaradev",
-  },
-  alternates: {
-    canonical: "https://bitaradev.web.id",
-  },
-  other: {
-    "geo.region": "ID-JI",
-    "geo.placename": "Madiun, Jember, Surabaya, Jawa Timur",
-    "ICBM": "-7.629757;111.524122",
+    title: "Bitara Dev - Jasa Pembuatan Website",
+    description:
+      "Website development dan software solutions untuk bisnis di seluruh Indonesia.",
+    images: ["/og-image.png"],
   },
 };
+
 
 export default function RootLayout({
   children,
@@ -111,44 +105,58 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              "name": "Bitara Dev",
-              "description": "Jasa pembuatan website profesional dan terjangkau di Indonesia",
-              "url": "https://bitaradev.web.id",
-              "telephone": "+6283136863620",
-              "priceRange": "$$",
-              "areaServed": [
-                {
-                  "@type": "City",
-                  "name": "Madiun"
-                },
-                {
-                  "@type": "City",
-                  "name": "Jember"
-                },
-                {
-                  "@type": "City",
-                  "name": "Kediri"
-                },
-                {
-                  "@type": "State",
-                  "name": "Jawa Timur"
-                },
-                {
-                  "@type": "Country",
-                  "name": "Indonesia"
-                }
-              ],
-              "sameAs": [
-                "https://wa.me/6283136863620"
-              ],
-              "offers": {
-                "@type": "Offer",
-                "description": "Jasa pembuatan website profesional dengan harga terjangkau"
+            __html: JSON.stringify(
+              {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "Organization",
+                    "@id": "https://bitaradev.web.id/#organization",
+                    "name": "Bitara Dev",
+                    "url": "https://bitaradev.web.id/",
+                    "description": "Bitara Dev adalah penyedia layanan website development, web application development, dan digital solutions untuk bisnis, UMKM, serta kebutuhan personal di seluruh Indonesia.",
+                    "telephone": "+6283136863620",
+                    "contactPoint": {
+                      "@type": "ContactPoint",
+                      "telephone": "+6283136863620",
+                      "contactType": "customer service",
+                      "availableLanguage": ["Indonesian"]
+                    }
+                  },
+                  {
+                    "@type": "WebSite",
+                    "@id": "https://bitaradev.web.id/#website",
+                    "url": "https://bitaradev.web.id/",
+                    "name": "Bitara Dev",
+                    "publisher": {
+                      "@id": "https://bitaradev.web.id/#organization"
+                    },
+                    "inLanguage": "id-ID"
+                  },
+                  {
+                    "@type": "Service",
+                    "@id": "https://bitaradev.web.id/#service",
+                    "name": "Website Development dan Software Solutions",
+                    "serviceType": [
+                      "Website Development",
+                      "Web Application Development",
+                      "Software Development"
+                    ],
+                    "provider": {
+                      "@id": "https://bitaradev.web.id/#organization"
+                    },
+                    "areaServed": {
+                      "@type": "Country",
+                      "name": "Indonesia"
+                    },
+                    "availableChannel": {
+                      "@type": "ServiceChannel",
+                      "serviceUrl": "https://bitaradev.web.id/"
+                    }
+                  }
+                ]
               }
-            })
+            ),
           }}
         />
       </head>
