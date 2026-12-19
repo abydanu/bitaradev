@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function PortfolioNotFound() {
   return (
     <PageShell>
-      <NotFoundContent />
+      <NotFoundContent variant="project"/>
     </PageShell>
   );
 }

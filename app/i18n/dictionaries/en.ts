@@ -330,6 +330,8 @@ export const en: Dictionary = {
         emailSubject: 'Similar project consultation: {title}',
         notFoundTitle: 'Project not found',
         notFoundDesc: 'The portfolio page you are looking for is not available or its address has changed.',
+        pageNotFoundTitle: 'Page not found',
+        pageNotFoundDesc: 'The page you are looking for is not available or its address has changed.',
         backHome: 'Back to Home',
         backPortfolio: 'View All Portfolio',
     },

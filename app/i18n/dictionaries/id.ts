@@ -328,6 +328,8 @@ export const id = {
         emailSubject: 'Konsultasi proyek serupa: {title}',
         notFoundTitle: 'Proyek tidak ditemukan',
         notFoundDesc: 'Halaman portofolio yang Anda cari tidak tersedia atau alamatnya sudah berubah.',
+        pageNotFoundTitle: 'Halaman tidak ditemukan',
+        pageNotFoundDesc: 'Halaman yang Anda cari tidak tersedia atau alamatnya sudah berubah.',
         backHome: 'Kembali ke Beranda',
         backPortfolio: 'Lihat Semua Portofolio',
     },
