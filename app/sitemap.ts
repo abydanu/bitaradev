@@ -4,7 +4,10 @@ import { absoluteUrl } from "./lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: absoluteUrl("/") },
-    ...portofolioData.map((item) => ({ url: absoluteUrl(portfolioPath(item.slug)) })),
+    { url: absoluteUrl("/"), images: [absoluteUrl("/og-image.png")] },
+    ...portofolioData.map((item) => ({
+      url: absoluteUrl(portfolioPath(item.slug)),
+      images: [absoluteUrl(item.image)],
+    })),
   ];
 }

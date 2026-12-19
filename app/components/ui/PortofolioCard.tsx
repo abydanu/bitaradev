@@ -26,7 +26,7 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
             >
                 <Image
                     src={item.image}
-                    alt={title}
+                    alt={`Tampilan proyek ${title}`}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

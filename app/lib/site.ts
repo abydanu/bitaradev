@@ -1,6 +1,7 @@
-/** Sumber tunggal identitas Bitara Dev: URL, kontak resmi, dan media sosial. */
 export const SITE_URL = 'https://bitaradev.web.id';
 export const SITE_NAME = 'Bitara Dev';
+
+export const LOGO = { path: '/logo.png', width: 561, height: 445 } as const;
 
 export const CONTACT = {
     whatsappNumber: '6283136863620',
@@ -23,6 +24,5 @@ export const whatsappUrl = (message?: string) =>
 export const mailtoUrl = (subject?: string) =>
     `mailto:${CONTACT.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 
-/** Ganti placeholder {nama} pada teks kamus. */
 export const fill = (template: string, values: Record<string, string | number>) =>
     template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));

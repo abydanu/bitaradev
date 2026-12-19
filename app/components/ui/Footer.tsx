@@ -82,7 +82,7 @@ const Footer = () => {
                 <div className="grid grid-cols-1 gap-12 border-t border-white/10 py-14 lg:grid-cols-12">
                     <div className="lg:col-span-5">
                         <div className="flex items-center gap-2 mb-4">
-                            <Image src="/logo.png" width={30} height={30} alt="logo" />
+                            <Image src="/logo.png" width={30} height={30} alt="" />
                             <h3 className="text-xl font-bold text-white">
                                 Bitara<span className="text-bitara-primary">Dev</span>
                             </h3>
@@ -167,4 +167,4 @@ const Footer = () => {
     );
 };
 
-export default Footer;
+export default Footer;

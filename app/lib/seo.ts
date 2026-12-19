@@ -1,6 +1,8 @@
+import type { Metadata } from 'next';
 import { dictionaries } from '@/app/i18n/dictionaries';
 import { portfolioPath, type PortfolioItem } from '@/app/data/portofolioData';
-import { SITE_URL, absoluteUrl } from './site';
+import { layananData } from '@/app/data/layananData';
+import { CONTACT, LOGO, SITE_NAME, SITE_URL, SOCIALS, absoluteUrl } from './site';
 
 const id = dictionaries.id;
 
@@ -26,7 +28,7 @@ export const portfolioCopy = (item: PortfolioItem) => ({
     categoryLabel: id.portfolio.categories[item.category],
 });
 
-const META_DESCRIPTION_MAX = 160;
+const META_DESCRIPTION_MAX = 155;
 
 const truncate = (text: string, max: number) => {
     if (text.length <= max) return text;
@@ -37,12 +39,11 @@ const truncate = (text: string, max: number) => {
 export const portfolioMetadataText = (item: PortfolioItem) => {
     const copy = portfolioCopy(item);
     return {
-        title: `${copy.title} — Studi Kasus ${copy.categoryLabel}`,
+        title: `${copy.title} — Studi Kasus`,
         description: truncate(`Studi kasus ${copy.title} oleh Bitara Dev. ${copy.description}`.replace(/\s+/g, ' ').trim(), META_DESCRIPTION_MAX),
     };
 };
 
-/** Halaman studi kasus: WebPage + CreativeWork + BreadcrumbList, terhubung lewat @id. */
 export const portfolioGraph = (item: PortfolioItem) => {
     const copy = portfolioCopy(item);
     const url = absoluteUrl(portfolioPath(item.slug));
@@ -85,3 +86,112 @@ export const portfolioGraph = (item: PortfolioItem) => {
         ],
     };
 };
+
+const INDONESIA = { '@type': 'Country', name: 'Indonesia' } as const;
+
+type OpenGraph = NonNullable<Metadata['openGraph']>;
+
+export const baseOpenGraph: OpenGraph = {
+    type: 'website',
+    locale: 'id_ID',
+    siteName: SITE_NAME,
+    title: 'Bitara Dev - Jasa Pembuatan Website & Software Development',
+    description:
+        'Solusi digital untuk bisnis dan UMKM. Jasa pembuatan website, web application, dan software development dengan layanan online seluruh Indonesia.',
+    images: [
+        {
+            url: '/og-image.png',
+            width: 1200,
+            height: 630,
+            alt: 'Bitara Dev - Website Development dan Digital Solutions',
+            type: 'image/png',
+        },
+    ],
+};
+
+const LOGO_ID = `${SITE_URL}/#logo`;
+
+export const siteGraph = () => ({
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': ORGANIZATION_ID,
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+            description:
+                'Bitara Dev adalah penyedia layanan website development, web application development, dan digital solutions untuk bisnis, UMKM, serta kebutuhan personal di seluruh Indonesia.',
+            logo: {
+                '@type': 'ImageObject',
+                '@id': LOGO_ID,
+                url: absoluteUrl(LOGO.path),
+                contentUrl: absoluteUrl(LOGO.path),
+                width: LOGO.width,
+                height: LOGO.height,
+            },
+            image: { '@id': LOGO_ID },
+            email: CONTACT.email,
+            telephone: CONTACT.telephone,
+            areaServed: INDONESIA,
+            sameAs: SOCIALS.map((social) => social.href),
+            contactPoint: {
+                '@type': 'ContactPoint',
+                telephone: CONTACT.telephone,
+                email: CONTACT.email,
+                contactType: 'customer service',
+                areaServed: 'ID',
+                availableLanguage: ['Indonesian'],
+            },
+        },
+        {
+            '@type': 'WebSite',
+            '@id': WEBSITE_ID,
+            url: `${SITE_URL}/`,
+            name: SITE_NAME,
+            description: id.meta.description,
+            publisher: { '@id': ORGANIZATION_ID },
+            inLanguage: 'id-ID',
+        },
+    ],
+});
+
+const serviceId = (key: string) => `${SITE_URL}/#service-${key}`;
+
+export const homeGraph = () => ({
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/#webpage`,
+            url: `${SITE_URL}/`,
+            name: id.meta.title,
+            description: id.meta.description,
+            isPartOf: { '@id': WEBSITE_ID },
+            about: { '@id': ORGANIZATION_ID },
+            inLanguage: 'id-ID',
+        },
+        {
+            '@type': 'Service',
+            '@id': `${SITE_URL}/#service`,
+            name: 'Website Development dan Software Solutions',
+            serviceType: ['Website Development', 'Web Application Development', 'Software Development'],
+            provider: { '@id': ORGANIZATION_ID },
+            areaServed: INDONESIA,
+            availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${SITE_URL}/` },
+            hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: 'Layanan Bitara Dev',
+                itemListElement: layananData.map(({ key }) => ({ '@id': serviceId(key) })),
+            },
+        },
+        ...layananData.map(({ key }) => ({
+            '@type': 'Service',
+            '@id': serviceId(key),
+            name: id.services.items[key].title,
+            description: id.services.items[key].desc,
+            serviceType: id.services.items[key].title,
+            provider: { '@id': ORGANIZATION_ID },
+            areaServed: INDONESIA,
+        })),
+    ],
+});

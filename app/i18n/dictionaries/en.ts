@@ -2,8 +2,8 @@ import type { Dictionary } from './id';
 
 export const en: Dictionary = {
     meta: {
-        title: 'Bitara Dev - Professional, Affordable Website Development in Indonesia',
-        description: 'Professional, fast and affordable websites in Madiun, Jember, Surabaya and across Indonesia. Digital solutions for small businesses, companies and individuals at friendly prices.',
+        title: 'Website Development & Software Solutions in Indonesia | Bitara Dev',
+        description: 'Bitara Dev builds websites, web applications and software solutions for businesses, small enterprises and individuals. Working online and serving all of Indonesia.',
     },
     nav: {
         links: {

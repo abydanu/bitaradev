@@ -1,7 +1,7 @@
 export const id = {
     meta: {
-        title: 'Bitara Dev - Jasa Pembuatan Website Profesional & Terjangkau di Indonesia',
-        description: 'Jasa pembuatan website profesional, cepat, dan terjangkau di Madiun, Jember, Surabaya, dan seluruh Indonesia. Solusi digital untuk UMKM, bisnis, dan pribadi dengan harga bersahabat.',
+        title: 'Jasa Pembuatan Website & Software Development | Bitara Dev',
+        description: 'Bitara Dev menyediakan jasa pembuatan website, web application, dan solusi software untuk bisnis, UMKM, serta kebutuhan personal. Melayani seluruh Indonesia secara online.',
     },
     nav: {
         links: {

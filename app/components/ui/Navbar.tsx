@@ -227,7 +227,7 @@ const Navbar = () => {
                         >
                             <Image
                                 src="/logo.png"
-                                alt="Bitara Dev"
+                                alt=""
                                 width={35}
                                 height={35}
                                 className="shrink-0"

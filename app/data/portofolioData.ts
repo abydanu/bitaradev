@@ -33,10 +33,7 @@ export const getPortfolioBySlug = (slug: string) => portofolioData.find((item) =
 export const getProjectUrl = (item: PortfolioItem) => (item.link.startsWith('http') ? item.link : undefined);
 
 export function getRelatedPortfolio(slug: string, limit = 3): PortfolioItem[] {
-    const current = getPortfolioBySlug(slug);
-    const others = portofolioData.filter((item) => item.slug !== slug);
-    return [
-        ...others.filter((item) => item.category === current?.category),
-        ...others.filter((item) => item.category !== current?.category),
-    ].slice(0, limit);
+    const index = portofolioData.findIndex((item) => item.slug === slug);
+    const count = Math.min(limit, portofolioData.length - 1);
+    return Array.from({ length: count }, (_, step) => portofolioData[(index + 1 + step) % portofolioData.length]);
 }
