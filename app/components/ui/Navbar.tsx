@@ -92,12 +92,17 @@ const NavIcon = ({ href, active }: { href: string; active: boolean }) => {
 
 const Navbar = () => {
     const { t } = useLanguage();
-    const isHome = usePathname() === '/';
+    const pathname = usePathname();
+    const isHome = pathname === '/';
     const toHref = (href: string) => (isHome ? href : `/${href}`);
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [sectionHref, setSectionHref] = useState('#');
-    const activeHref = isHome ? sectionHref : '#portofolio';
+    const activeHref = isHome
+        ? sectionHref
+        : pathname.startsWith('/portofolio/')
+            ? '#portofolio'
+            : '';
 
     const prefersReducedMotion = useReducedMotion();
     const moreButtonRef = useRef<HTMLButtonElement>(null);
@@ -215,8 +220,8 @@ const Navbar = () => {
                 <nav
                     aria-label={t.nav.mainLabel}
                     className={`mx-auto rounded-full border backdrop-blur-xl transition-all duration-500 ${scrolled
-                            ? 'max-w-5xl xl:max-w-6xl bg-surface/85 border-bitara-primary/20 shadow-[0_12px_40px_-12px_rgba(58,171,219,0.45)]'
-                            : 'max-w-7xl bg-surface/50 border-line shadow-[0_4px_24px_-12px_rgba(58,171,219,0.25)]'
+                        ? 'max-w-5xl xl:max-w-6xl bg-surface/85 border-bitara-primary/20 shadow-[0_12px_40px_-12px_rgba(58,171,219,0.45)]'
+                        : 'max-w-7xl bg-surface/50 border-line shadow-[0_4px_24px_-12px_rgba(58,171,219,0.25)]'
                         }`}
                 >
                     <div className="flex items-center justify-between gap-3 py-2 pl-4 pr-2">
@@ -249,8 +254,8 @@ const Navbar = () => {
                                             onClick={() => handleLinkClick(item.href)}
                                             aria-current={isActive ? 'location' : undefined}
                                             className={`relative isolate inline-flex items-center rounded-full px-3 xl:px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${isActive
-                                                    ? 'text-white'
-                                                    : 'text-ink-soft hover:text-bitara-primary hover:bg-surface'
+                                                ? 'text-white'
+                                                : 'text-ink-soft hover:text-bitara-primary hover:bg-surface'
                                                 }`}
                                         >
                                             <span>{t.nav.links[item.label]}</span>
@@ -309,8 +314,8 @@ const Navbar = () => {
                                     onClick={() => handleLinkClick(item.href)}
                                     aria-current={isActive ? 'location' : undefined}
                                     className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${isActive
-                                            ? 'text-bitara-so-dark'
-                                            : 'text-gray-400 hover:text-white'
+                                        ? 'text-bitara-so-dark'
+                                        : 'text-gray-400 hover:text-white'
                                         }`}
                                 >
                                     {isActive && (
@@ -343,8 +348,8 @@ const Navbar = () => {
                             aria-controls="mobile-bottom-sheet"
                             aria-label={open ? t.nav.closeMore : t.nav.openMore}
                             className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${open || isSheetSectionActive
-                                    ? 'text-bitara-so-dark'
-                                    : 'text-gray-400 hover:text-white'
+                                ? 'text-bitara-so-dark'
+                                : 'text-gray-400 hover:text-white'
                                 }`}
                         >
                             {(open || isSheetSectionActive) && (
@@ -471,8 +476,8 @@ const Navbar = () => {
                                                 delay: prefersReducedMotion ? 0 : index * 0.04,
                                             }}
                                             className={`flex items-center justify-between px-4 py-3.5 min-h-12 rounded-2xl text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${isActive
-                                                    ? 'bg-bitara-primary/10 text-bitara-primary'
-                                                    : 'text-ink-soft hover:text-bitara-primary hover:bg-surface-muted'
+                                                ? 'bg-bitara-primary/10 text-bitara-primary'
+                                                : 'text-ink-soft hover:text-bitara-primary hover:bg-surface-muted'
                                                 }`}
                                         >
                                             <span className="inline-flex items-center gap-3">
