@@ -30,7 +30,6 @@ const TestimonialsSection: React.FC = () => {
         </p>
       </div>
 
-      {/* Tepi memudar lewat mask, jadi background halaman tetap tembus */}
       <div className="space-y-8 overflow-hidden py-4 [mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <motion.div
           className="flex"
@@ -56,4 +55,4 @@ const TestimonialsSection: React.FC = () => {
   );
 };
 
-export default TestimonialsSection;
+export default TestimonialsSection;

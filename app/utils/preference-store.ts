@@ -29,7 +29,6 @@ export function createPreferenceStore<T extends string>(key: string, values: rea
             listeners.forEach((listener) => listener());
         },
         subscribe(listener: () => void) {
-            // Sinkron antar tab
             const onStorage = (event: StorageEvent) => {
                 if (event.key === key || event.key === null) listener();
             };

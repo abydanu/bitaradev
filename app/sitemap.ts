@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://bitaradev.web.id";
+import { portofolioData, portfolioPath } from "./data/portofolioData";
+import { absoluteUrl } from "./lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: BASE_URL,
-    },
+    { url: absoluteUrl("/") },
+    ...portofolioData.map((item) => ({ url: absoluteUrl(portfolioPath(item.slug)) })),
   ];
 }

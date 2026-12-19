@@ -1,8 +1,3 @@
-/*
- * Global background Bitara Dev: "Horizon"
- * Hanya #3aabdb = rgb(58, 171, 219) dan #ffffff.
- */
-
 .background {
   --base: #ffffff;
   --edge: #ffffff;
@@ -19,13 +14,13 @@
     rgba(58, 171, 219, 0.08) 100%);
 }
 
-/* Busur: bingkai memotong lingkaran raksasa, hanya lengkung atas yang tampil */
+
 .arc {
   position: absolute;
   right: 0;
   left: 0;
   height: 36rem;
-  margin-top: -6rem; /* ruang untuk glow di atas busur */
+  margin-top: -6rem; 
   overflow: hidden;
   -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
   mask-image: linear-gradient(180deg, #000 40%, transparent);
@@ -51,23 +46,23 @@
     0 -24px 70px -12px rgba(58, 171, 219, var(--glow));
 }
 
-/* Hero: tiga bidang bertumpuk, makin pekat ke depan */
+
 .heroBack  { top: 34rem; --fill: 0.16; --glow: 0.2;  --x: -18vw; }
 .heroMid   { top: 39rem; --fill: 0.3;  --glow: 0.28; --x: 22vw; }
 .heroFront { top: 45rem; --fill: 0.62; --glow: 0.4; }
 
-/* Section berikutnya: busur bergantian sisi */
+
 .services  { top: 27%; --fill: 0.24; --glow: 0.24; --x: -55vw; }
 .pricing   { top: 41%; --fill: 0.3;  --glow: 0.28; --x: 55vw; }
 .portfolio { top: 56%; --fill: 0.2;  --glow: 0.2;  --x: -50vw; }
 .process   { top: 69%; --fill: 0.28; --glow: 0.26; --x: 50vw; }
 .voices    { top: 81%; --fill: 0.22; --glow: 0.22; --x: -40vw; }
 
-/* Footer: horizon penutup, menggemakan hero */
+
 .footerBack  { top: calc(100% - 36rem); --fill: 0.28; --glow: 0.26; --x: 24vw; }
 .footerFront { top: calc(100% - 25rem); --fill: 0.55; --glow: 0.36; --x: -12vw; }
 
-/* Cahaya atas: sorot dari sudut, memberi arah pada hero */
+
 .beam {
   position: absolute;
   inset: 0 0 auto 0;
@@ -81,7 +76,7 @@
   mask-image: linear-gradient(180deg, #000 30%, transparent);
 }
 
-/* Tema gelap: dasar navy, tepi busur meredup ke warna dasar */
+
 :global(:root[data-theme="dark"]) .background {
   --base: #060e1d;
   --edge: #060e1d;

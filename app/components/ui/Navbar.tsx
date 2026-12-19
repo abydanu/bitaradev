@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -70,6 +71,14 @@ const NavIcon = ({ href, active }: { href: string; active: boolean }) => {
                     <path d="M6 9v3a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3" />
                 </svg>
             );
+        case '#faq':
+            return (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5" />
+                    <path d="M12 17.5h.01" />
+                </svg>
+            );
         case '#testimoni':
             return (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -83,9 +92,12 @@ const NavIcon = ({ href, active }: { href: string; active: boolean }) => {
 
 const Navbar = () => {
     const { t } = useLanguage();
+    const isHome = usePathname() === '/';
+    const toHref = (href: string) => (isHome ? href : `/${href}`);
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const [activeHref, setActiveHref] = useState('#');
+    const [sectionHref, setSectionHref] = useState('#');
+    const activeHref = isHome ? sectionHref : '#portofolio';
 
     const prefersReducedMotion = useReducedMotion();
     const moreButtonRef = useRef<HTMLButtonElement>(null);
@@ -93,7 +105,7 @@ const Navbar = () => {
 
     const handleLinkClick = useCallback((href?: string) => {
         if (href) {
-            setActiveHref(href);
+            setSectionHref(href);
         }
         setOpen(false);
     }, []);
@@ -103,7 +115,7 @@ const Navbar = () => {
         setScrolled(scrollY > 20);
 
         if (scrollY < 80) {
-            setActiveHref('#');
+            setSectionHref('#');
             return;
         }
 
@@ -120,7 +132,7 @@ const Navbar = () => {
             }
         }
 
-        setActiveHref(currentActive);
+        setSectionHref(currentActive);
     }, []);
 
     useEffect(() => {
@@ -139,7 +151,7 @@ const Navbar = () => {
         const handleHashChange = () => {
             const hash = window.location.hash || '#';
             if (links.some((item) => item.href === hash)) {
-                setActiveHref(hash);
+                setSectionHref(hash);
             }
         };
 
@@ -202,15 +214,14 @@ const Navbar = () => {
             <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-5">
                 <nav
                     aria-label={t.nav.mainLabel}
-                    className={`mx-auto rounded-full border backdrop-blur-xl transition-all duration-500 ${
-                        scrolled
+                    className={`mx-auto rounded-full border backdrop-blur-xl transition-all duration-500 ${scrolled
                             ? 'max-w-5xl xl:max-w-6xl bg-surface/85 border-bitara-primary/20 shadow-[0_12px_40px_-12px_rgba(58,171,219,0.45)]'
                             : 'max-w-7xl bg-surface/50 border-line shadow-[0_4px_24px_-12px_rgba(58,171,219,0.25)]'
-                    }`}
+                        }`}
                 >
                     <div className="flex items-center justify-between gap-3 py-2 pl-4 pr-2">
                         <a
-                            href="#"
+                            href={toHref('#')}
                             onClick={() => handleLinkClick('#')}
                             className="inline-flex items-center gap-2.5 shrink-0 rounded-lg py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 focus-visible:ring-offset-2"
                         >
@@ -234,14 +245,13 @@ const Navbar = () => {
                                 return (
                                     <li key={item.label} className="shrink-0">
                                         <a
-                                            href={item.href}
+                                            href={toHref(item.href)}
                                             onClick={() => handleLinkClick(item.href)}
                                             aria-current={isActive ? 'location' : undefined}
-                                            className={`relative isolate inline-flex items-center rounded-full px-3 xl:px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
-                                                isActive
+                                            className={`relative isolate inline-flex items-center rounded-full px-3 xl:px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${isActive
                                                     ? 'text-white'
                                                     : 'text-ink-soft hover:text-bitara-primary hover:bg-surface'
-                                            }`}
+                                                }`}
                                         >
                                             <span>{t.nav.links[item.label]}</span>
 
@@ -295,14 +305,13 @@ const Navbar = () => {
                         return (
                             <li key={item.label} className="h-full flex items-center justify-center">
                                 <a
-                                    href={item.href}
+                                    href={toHref(item.href)}
                                     onClick={() => handleLinkClick(item.href)}
                                     aria-current={isActive ? 'location' : undefined}
-                                    className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
-                                        isActive
+                                    className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${isActive
                                             ? 'text-bitara-so-dark'
                                             : 'text-gray-400 hover:text-white'
-                                    }`}
+                                        }`}
                                 >
                                     {isActive && (
                                         <motion.span
@@ -333,11 +342,10 @@ const Navbar = () => {
                             aria-expanded={open}
                             aria-controls="mobile-bottom-sheet"
                             aria-label={open ? t.nav.closeMore : t.nav.openMore}
-                            className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
-                                open || isSheetSectionActive
+                            className={`relative isolate flex flex-col items-center justify-center w-full min-h-12 px-1 py-1.5 rounded-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${open || isSheetSectionActive
                                     ? 'text-bitara-so-dark'
                                     : 'text-gray-400 hover:text-white'
-                            }`}
+                                }`}
                         >
                             {(open || isSheetSectionActive) && (
                                 <motion.span
@@ -453,7 +461,7 @@ const Navbar = () => {
                                     return (
                                         <motion.a
                                             key={item.label}
-                                            href={item.href}
+                                            href={toHref(item.href)}
                                             onClick={() => handleLinkClick(item.href)}
                                             aria-current={isActive ? 'location' : undefined}
                                             initial={prefersReducedMotion ? false : { y: 10, opacity: 0 }}
@@ -462,11 +470,10 @@ const Navbar = () => {
                                                 duration: prefersReducedMotion ? 0 : 0.18,
                                                 delay: prefersReducedMotion ? 0 : index * 0.04,
                                             }}
-                                            className={`flex items-center justify-between px-4 py-3.5 min-h-12 rounded-2xl text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${
-                                                isActive
+                                            className={`flex items-center justify-between px-4 py-3.5 min-h-12 rounded-2xl text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary/40 ${isActive
                                                     ? 'bg-bitara-primary/10 text-bitara-primary'
                                                     : 'text-ink-soft hover:text-bitara-primary hover:bg-surface-muted'
-                                            }`}
+                                                }`}
                                         >
                                             <span className="inline-flex items-center gap-3">
                                                 <NavIcon href={item.href} active={isActive} />
@@ -490,4 +497,4 @@ const Navbar = () => {
     );
 };
 
-export default Navbar;
+export default Navbar;

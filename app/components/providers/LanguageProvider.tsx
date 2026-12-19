@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, LOCALES, type Locale } from '@/app/i18n/config';
 import { dictionaries, type Dictionary } from '@/app/i18n/dictionaries';
@@ -18,15 +19,17 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const locale = useSyncExternalStore(localeStore.subscribe, localeStore.get, localeStore.getServer);
     const t = dictionaries[locale];
+    const isHome = usePathname() === '/';
 
     useLayoutEffect(() => {
         const root = document.documentElement;
         root.lang = locale;
-        document.title = t.meta.title;
-        document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
-        // Buka konten hanya setelah render sesuai bahasa tersimpan
+        if (isHome) {
+            document.title = t.meta.title;
+            document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
+        }
         if (locale === localeStore.get()) root.removeAttribute('data-lang-pending');
-    }, [locale, t]);
+    }, [locale, t, isHome]);
 
     const setLocale = useCallback((next: Locale) => localeStore.set(next), []);
     const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);

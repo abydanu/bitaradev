@@ -10,4 +10,4 @@ const toRgba = (hex: string, alpha: number) => {
     return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
-export { ACCENT, toRgba }
+export { ACCENT, toRgba }

@@ -1,4 +1,3 @@
-/** Kamus acuan: bentuk kamus bahasa lain harus sama persis dengan ini. */
 export const id = {
     meta: {
         title: 'Bitara Dev - Jasa Pembuatan Website Profesional & Terjangkau di Indonesia',
@@ -12,6 +11,7 @@ export const id = {
             portfolio: 'Portofolio',
             process: 'Alur Kerja',
             testimonials: 'Testimoni',
+            faq: 'FAQ',
         },
         contact: 'Hubungi Kami',
         mainLabel: 'Navigasi utama',
@@ -205,44 +205,172 @@ export const id = {
             rentCar: {
                 title: 'Danu Rent Car',
                 description: 'Landing Page Rental Mobil berbasis CMS menampilkan layanan, daftar mobil, dan informasi kontak secara ringkas dan menarik',
+                features: [
+                    'Penyajian layanan rental mobil',
+                    'Daftar mobil',
+                    'Informasi kontak',
+                    'Konten yang dikelola lewat CMS',
+                ],
             },
             complaints: {
                 title: 'Sistem Pengaduan Masyarakat',
                 description: 'Sistem pengaduan masyarakat berbasis web untuk menampung, mengelola, dan menindaklanjuti laporan warga secara terstruktur, transparan, dan mudah digunakan',
+                features: [
+                    'Penampungan laporan warga',
+                    'Pengelolaan laporan secara terstruktur',
+                    'Tindak lanjut laporan',
+                    'Proses yang transparan dan mudah digunakan',
+                ],
             },
             indibiz: {
                 title: 'Sistem Manajemen Indibiz Telkom',
                 description: 'Aplikasi manajemen terintegrasi untuk pengelolaan data sales, paket layanan, dan input pelanggan Indibiz agar proses administrasi lebih efisien dan terstruktur.',
+                features: [
+                    'Pengelolaan data sales',
+                    'Pengelolaan paket layanan',
+                    'Input data pelanggan Indibiz',
+                ],
             },
             busBooking: {
                 title: 'Website Booking & Informasi Bus AD-Trans',
                 description: 'Website layanan transportasi yang menyediakan informasi armada, keunggulan layanan, serta kemudahan pemesanan dan komunikasi antara pelanggan dan admin.',
+                features: [
+                    'Informasi armada',
+                    'Keunggulan layanan',
+                    'Pemesanan',
+                    'Komunikasi antara pelanggan dan admin',
+                ],
             },
             attendance: {
                 title: 'Sistem Absensi Karyawan',
                 description: 'Aplikasi berbasis web untuk mengelola absensi karyawan secara real-time, dilengkapi fitur check-in lokasi, rekap kehadiran, dan monitoring data absensi bulanan secara terpusat.',
+                features: [
+                    'Absensi karyawan real-time',
+                    'Check-in lokasi',
+                    'Rekap kehadiran',
+                    'Monitoring data absensi bulanan secara terpusat',
+                ],
             },
             housing: {
                 title: 'Website Promosi Perumahan',
                 description: 'Website promosi properti untuk menampilkan informasi perumahan, tipe rumah, harga, dan promo secara visual, responsif, dan mudah diakses oleh calon pembeli.',
+                features: [
+                    'Informasi perumahan',
+                    'Tipe rumah',
+                    'Harga dan promo',
+                    'Tampilan visual yang responsif',
+                ],
             },
             rentCar2: {
                 title: 'Website Rental Mobil',
                 description: 'Website rental mobil berbasis CMS untuk menampilkan layanan, daftar mobil, harga sewa, dan informasi kontak secara profesional dan mudah diakses.',
+                features: [
+                    'Penyajian layanan',
+                    'Daftar mobil',
+                    'Harga sewa',
+                    'Informasi kontak',
+                    'Konten yang dikelola lewat CMS',
+                ],
             },
             clinic: {
                 title: 'Website Klinik Kesehatan',
                 description: 'Website klinik kesehatan yang menampilkan layanan medis, profil dokter, jadwal praktik, dan informasi kontak untuk memudahkan pasien dalam mengakses layanan kesehatan.',
+                features: [
+                    'Layanan medis',
+                    'Profil dokter',
+                    'Jadwal praktik',
+                    'Informasi kontak',
+                ],
             },
             travel: {
                 title: 'Website Travel & Tour',
                 description: 'Website travel & tour yang menampilkan paket wisata, harga, galeri foto, dan formulir pemesanan untuk memudahkan pelanggan merencanakan perjalanan mereka.',
+                features: [
+                    'Paket wisata',
+                    'Harga',
+                    'Galeri foto',
+                    'Formulir pemesanan',
+                ],
             },
             contractor: {
                 title: 'Website Kontraktor Bangunan',
                 description: 'Website kontraktor bangunan yang menampilkan portofolio proyek, layanan konstruksi, testimoni klien, dan informasi kontak untuk menarik calon klien.',
+                features: [
+                    'Portofolio proyek',
+                    'Layanan konstruksi',
+                    'Testimoni klien',
+                    'Informasi kontak',
+                ],
             },
         },
+    },
+    detail: {
+        breadcrumbLabel: 'Breadcrumb',
+        home: 'Beranda',
+        portfolio: 'Portofolio',
+        overview: 'Tentang Proyek',
+        caseStudy: 'Studi Kasus',
+        solution: 'Solusi',
+        results: 'Hasil',
+        features: 'Fitur Utama',
+        info: 'Informasi Proyek',
+        category: 'Kategori',
+        website: 'Website',
+        visit: 'Kunjungi Website',
+        imageAlt: 'Tampilan proyek {title}',
+        related: 'Proyek Lainnya',
+        relatedDesc: 'Lihat proyek lain yang pernah dikerjakan Bitara Dev.',
+        ctaTitle: 'Butuh solusi serupa untuk bisnis Anda?',
+        ctaDesc: 'Ceritakan kebutuhan Anda. Kami bantu menentukan jenis solusi yang paling sesuai.',
+        ctaWhatsapp: 'Konsultasi via WhatsApp',
+        ctaEmail: 'Kirim Email',
+        waMessage: 'Halo Bitara Dev, saya melihat proyek {title} dan ingin berkonsultasi tentang proyek serupa.',
+        emailSubject: 'Konsultasi proyek serupa: {title}',
+        notFoundTitle: 'Proyek tidak ditemukan',
+        notFoundDesc: 'Halaman portofolio yang Anda cari tidak tersedia atau alamatnya sudah berubah.',
+        backHome: 'Kembali ke Beranda',
+        backPortfolio: 'Lihat Semua Portofolio',
+    },
+    faq: {
+        badge: 'FAQ',
+        title: 'Pertanyaan yang Sering Diajukan',
+        description: 'Jawaban singkat untuk hal-hal yang biasanya ditanyakan sebelum memulai proyek. Pertanyaan Anda belum ada di sini? Hubungi kami langsung.',
+        contactCta: 'Tanya via WhatsApp',
+        waMessage: 'Halo Bitara Dev, saya punya pertanyaan tentang pembuatan website.',
+        items: [
+            {
+                q: 'Layanan apa saja yang disediakan Bitara Dev?',
+                a: 'Bitara Dev mengerjakan website company profile, toko online (e-commerce), web application, sistem informasi, dan landing page. Semuanya disesuaikan dengan kebutuhan bisnis atau individu yang memesan.',
+            },
+            {
+                q: 'Apakah Bitara Dev menerima proyek dari seluruh Indonesia?',
+                a: 'Ya. Bitara Dev bekerja secara remote dan online, sehingga konsultasi dan pengerjaan dapat dilakukan dengan klien di seluruh Indonesia melalui WhatsApp dan email.',
+            },
+            {
+                q: 'Bagaimana proses pembuatan website?',
+                a: 'Prosesnya dimulai dari konsultasi kebutuhan dan perencanaan, dilanjutkan desain, pengembangan, pengujian, peluncuran, lalu dukungan setelah peluncuran. Tahapan lengkapnya ada di bagian Alur Kerja di halaman ini.',
+            },
+            {
+                q: 'Berapa lama pengerjaan website?',
+                a: 'Lama pengerjaan bergantung pada jenis website, jumlah fitur, dan kesiapan materi seperti teks dan gambar. Estimasi waktu disampaikan setelah kebutuhan Anda dibahas dalam konsultasi.',
+            },
+            {
+                q: 'Berapa biaya pembuatan website?',
+                a: 'Gambaran harga paket ada di bagian Harga pada halaman ini. Biaya akhir bergantung pada jenis dan kompleksitas proyek, dan disampaikan setelah Anda menceritakan kebutuhan.',
+            },
+            {
+                q: 'Apakah website dapat dikembangkan kembali?',
+                a: 'Ya. Penambahan fitur atau halaman setelah website berjalan dapat dibahas sesuai kebutuhan Anda.',
+            },
+            {
+                q: 'Apakah tersedia layanan maintenance?',
+                a: 'Ya. Bitara Dev menyediakan dukungan setelah peluncuran dan jasa maintenance website. Cakupan dan ketentuannya dibahas saat konsultasi.',
+            },
+            {
+                q: 'Bagaimana cara memulai kerja sama?',
+                a: 'Hubungi Bitara Dev melalui WhatsApp atau email, lalu ceritakan kebutuhan, tujuan, dan gambaran website atau aplikasi yang Anda inginkan. Kami akan membantu menentukan langkah berikutnya.',
+            },
+        ],
     },
     process: {
         badge: 'Alur Kerja Kami',

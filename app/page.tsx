@@ -8,6 +8,7 @@ import PaketSection from './components/contents/PaketSection';
 import PortofolioSection from './components/contents/PortofolioSection';
 import ProcessSection from './components/contents/AlurSection';
 import TestimonialSection from './components/contents/TestimoniSection';
+import FaqSection from './components/contents/FaqSection';
 import Footer from './components/ui/Footer';
 import styles from './page-background.module.css';
 
@@ -37,6 +38,7 @@ const page = () => {
         <PortofolioSection />
         <ProcessSection />
         <TestimonialSection />
+        <FaqSection />
         <Footer />
       </div>
 
@@ -44,4 +46,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default page;

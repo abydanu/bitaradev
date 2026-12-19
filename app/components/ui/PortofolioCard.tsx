@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { PortfolioItem } from '@/app/data/portofolioData';
+import Link from 'next/link';
+import { PortfolioItem, portfolioPath } from '@/app/data/portofolioData';
 import { useLanguage } from '../providers/LanguageProvider';
+
+const MotionLink = motion.create(Link);
 
 const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
     const [isHovered, setIsHovered] = useState(false);
@@ -86,24 +89,23 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
                         {description}
                     </motion.p>
 
-                    <motion.a
+                    <MotionLink
                         className="group/btn relative overflow-hidden flex w-full items-center justify-between gap-3 rounded-full py-2 pl-6 pr-2 bg-bitara-so-dark text-sm sm:text-base font-semibold shadow-md hover:shadow-xl transition-all duration-500 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary focus-visible:ring-offset-2"
                         initial={{ y: 20, opacity: 0 }}
                         animate={isHovered ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
                         transition={{ duration: 0.4 }}
-                        href={item.link}
-                        target='_blank'
+                        href={portfolioPath(item.slug)}
                     >
                         <span aria-hidden="true" className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
                         <span className="relative z-10">{t.portfolio.viewDetail}</span>
                         <span aria-hidden="true" className="relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover/btn:rotate-45 text-white bg-bitara-primary">
                             ↗
                         </span>
-                    </motion.a>
+                    </MotionLink>
                 </div>
             </motion.div>
         </motion.div>
     );
 };
 
-export default PortofolioCard;
+export default PortofolioCard;

@@ -173,7 +173,6 @@ const PortfolioSection: React.FC = () => {
                     </div>
                 </motion.div>
 
-                {/* key berubah saat filter/halaman berganti, sehingga card baru selalu beranimasi masuk */}
                 <motion.div
                     key={`${activeFilter}-${currentPage}`}
                     className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"

@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Warna brand tidak berubah di tema mana pun */
 :root {
   --bitara: #2E59A0;
   --bitara-2: #3AABDB;
@@ -8,7 +7,6 @@
   --bitara-4: #8281C2;
   --bitara-5: #11246C;
 
-  /* Tema terang (default) */
   --background: #ffffff;
   --foreground: #171717;
   --surface: #ffffff;
@@ -22,7 +20,6 @@
   color-scheme: light;
 }
 
-/* Tema gelap: turunan dari navy brand, bukan sekadar hitam */
 :root[data-theme="dark"] {
   --background: #060e1d;
   --foreground: #e8eff9;
@@ -70,7 +67,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Transisi halus hanya saat pengguna mengganti tema */
 .theme-transition,
 .theme-transition *,
 .theme-transition *::before,
@@ -78,16 +74,9 @@ body {
   transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease, box-shadow 250ms ease !important;
 }
 
-/* Tahan tampilan sebentar bila bahasa tersimpan bukan bahasa HTML server */
 html[data-lang-pending] body {
   visibility: hidden;
 }
-
-
-
-/* ================================
-   CUSTOM SCROLLBAR - BITARA DEV
-================================ */
 
 html {
   scroll-behavior: smooth;
@@ -136,4 +125,4 @@ html {
 
 ::-webkit-scrollbar-button {
   display: none;
-}
+}
