@@ -11,7 +11,8 @@ export interface ServiceEntry {
 export const layananData: ServiceEntry[] = [
     { key: 'companyProfile', exampleSlug: 'website-kontraktor-bangunan' },
     { key: 'ecommerce' },
-    { key: 'webApp', exampleSlug: 'sistem-absensi-karyawan' },
-    { key: 'informationSystem', exampleSlug: 'sistem-pengaduan-masyarakat' },
-    { key: 'landingPage', exampleSlug: 'danu-rent-car' },
+    { key: 'mobile' },
+    { key: 'seo' },
+    { key: 'systems', exampleSlug: 'sistem-pengaduan-masyarakat' },
+    { key: 'maintenance' },
 ];
