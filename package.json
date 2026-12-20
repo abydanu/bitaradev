@@ -15,7 +15,6 @@
     "migrate:create": "bun --bun ./node_modules/payload/bin.js migrate:create --disable-transpile",
     "migrate": "bun --bun ./node_modules/payload/bin.js migrate --disable-transpile",
     "seed": "bun --bun ./node_modules/payload/bin.js run scripts/seed.ts --disable-transpile",
-    "vercel-build": "bun --bun ./node_modules/payload/bin.js migrate --disable-transpile && next build"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
