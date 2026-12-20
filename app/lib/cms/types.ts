@@ -1,6 +1,5 @@
 import type { Locale } from '@/app/i18n/config';
 
-/** Teks dwibahasa. Bahasa yang kosong di CMS sudah diisi dengan bahasa Indonesia (fallback). */
 export interface LocalizedText {
     id: string;
     en: string;
@@ -29,10 +28,8 @@ export interface PricingPackage {
     id: string;
     name: LocalizedText;
     description: LocalizedText;
-    /** Harga dalam Rupiah. null berarti harga berdasarkan konsultasi. */
     price: number | null;
     ctaLabel: LocalizedText;
-    /** Template pesan WhatsApp: placeholder {name}, {price}, {period}. Kosong = pesan bawaan. */
     whatsappMessage?: LocalizedText;
     features: LocalizedText[];
 }
@@ -46,10 +43,8 @@ export interface PortfolioItem {
     about?: LocalizedText;
     problem?: LocalizedText;
     solution: LocalizedText;
-    /** Hasil terisi saja (maks. 3), sudah berurutan. */
     results: LocalizedText[];
     features: LocalizedText[];
     image: CmsImage;
-    /** Hanya URL http(s); proyek tanpa URL publik bernilai undefined. */
     projectUrl?: string;
 }

@@ -1,4 +1,3 @@
-/** Cache tag yang dipakai bersama oleh query (app/lib/cms.ts) dan hook revalidasi Payload. */
 export const CMS_TAGS = {
     statistics: 'cms:statistics',
     pricing: 'cms:pricing',

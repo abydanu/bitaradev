@@ -8,23 +8,12 @@ import type { Media } from '@/payload-types';
 import { CMS_TAGS } from './tags';
 import type { CmsImage, LocalizedText, PortfolioItem, PricingPackage, StatItem } from './types';
 
-/**
- * Semua data diambil lewat Payload Local API (tanpa HTTP), dengan `overrideAccess: false`
- * sehingga aturan akses berlaku: publik hanya mendapat konten aktif / berstatus published.
- *
- * Teks diambil untuk SEMUA bahasa sekaligus (`locale: 'all'`) karena pilihan bahasa di website
- * ada di sisi klien; komponen memilih `id` atau `en` sesuai preferensi pengunjung.
- *
- * Hasilnya di-cache dengan tag; hook di payload/hooks/revalidate.ts membuang tag saat konten
- * berubah di CMS. `revalidate` hanyalah jaring pengaman bila revalidasi tag terlewat.
- */
 const SAFETY_REVALIDATE_SECONDS = 60 * 60;
 
 type Raw = Record<string, unknown>;
 
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
-/** Nilai field lokal pada `locale: 'all'` berbentuk { id, en }. */
 const localized = (value: unknown): LocalizedText | undefined => {
     if (!value || typeof value !== 'object') return undefined;
     const raw = value as Raw;
@@ -121,7 +110,7 @@ const loadPortfolio = async (): Promise<PortfolioItem[]> => {
         docs.map((doc): PortfolioItem | undefined => {
             const raw = doc as unknown as Raw;
             const image = toImage(doc.thumbnail);
-            if (!image) return undefined; // portofolio tanpa gambar tidak ditampilkan
+            if (!image) return undefined; 
 
             const description = requiredText(raw.shortDescription);
             const results = (raw.results ?? {}) as Raw;
@@ -135,7 +124,6 @@ const loadPortfolio = async (): Promise<PortfolioItem[]> => {
                 description,
                 about: localized(raw.about),
                 problem: localized(raw.problem),
-                // Kosong = memakai deskripsi singkat (sama seperti tampilan sebelum migrasi).
                 solution: localized(raw.solution) ?? description,
                 results: compact([localized(results.first), localized(results.second), localized(results.third)]),
                 features: compact(rows(raw.features).map((row) => localized(row.text))),

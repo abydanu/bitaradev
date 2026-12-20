@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** 404 untuk URL yang tidak cocok dengan route mana pun (aplikasi punya dua root layout). */
 export default function GlobalNotFound() {
   return (
     <RootShell>

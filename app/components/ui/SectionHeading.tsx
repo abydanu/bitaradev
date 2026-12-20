@@ -8,7 +8,6 @@ interface SectionHeadingProps {
     description?: string;
 }
 
-/** Judul section: badge kecil, H2, dan deskripsi. Dipakai ulang oleh section homepage. */
 const SectionHeading = ({ id, icon, badge, title, description }: SectionHeadingProps) => (
     <>
         <div className="inline-flex items-center gap-2 rounded-full border border-bitara-primary/20 bg-surface/70 py-1 pl-1 pr-4">

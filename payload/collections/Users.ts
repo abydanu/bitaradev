@@ -11,9 +11,7 @@ export const Users: CollectionConfig = {
         group: 'Pengaturan',
     },
     access: {
-        // Hanya user yang sudah login yang boleh masuk ke Admin Panel.
         admin: ({ req: { user } }) => Boolean(user),
-        // User pertama dibuat lewat form "Create first user" (tidak melewati access ini).
         create: isAdmin,
         read: ({ req: { user } }) => {
             if (!user) return false;
@@ -43,7 +41,6 @@ export const Users: CollectionConfig = {
                 update: isAdminField,
             },
             hooks: {
-                // User pertama otomatis menjadi admin, supaya tidak terkunci dari CMS.
                 beforeChange: [
                     async ({ req, operation, value }) => {
                         if (operation !== 'create') return value;

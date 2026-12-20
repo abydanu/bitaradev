@@ -23,7 +23,6 @@ export const Portfolio: CollectionConfig = {
         group: 'Konten Website',
     },
     defaultSort: 'order',
-    // Status publikasi: Draft / Published. Publik hanya melihat yang Published.
     versions: { drafts: true, maxPerDoc: 10 },
     access: {
         read: readPublishedOnly,

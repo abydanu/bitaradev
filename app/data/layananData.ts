@@ -4,7 +4,6 @@ export type ServiceKey = keyof Dictionary['services']['items'];
 
 export interface ServiceEntry {
     key: ServiceKey;
-    /** Slug portofolio yang relevan sebagai contoh (opsional). */
     exampleSlug?: string;
 }
 

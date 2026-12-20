@@ -9,8 +9,6 @@ import { portfolioCopy, portfolioGraph, portfolioMetadataText } from '@/app/lib/
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Halaman baru dari CMS dirender saat pertama kali dibuka (dynamicParams bawaan = true),
-// lalu di-cache dan dibuang otomatis saat konten berubah.
 export async function generateStaticParams() {
   return (await getPortfolioList()).map(({ slug }) => ({ slug }));
 }

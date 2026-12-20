@@ -7,7 +7,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export const Media: CollectionConfig = {
     slug: 'media',
-    labels: { singular: 'Media', plural: 'Media' },
+    labels: { singular: 'Galeri', plural: 'Galeri' },
     admin: { group: 'Konten Website' },
     access: {
         read: () => true,
@@ -16,8 +16,6 @@ export const Media: CollectionConfig = {
         delete: isStaff,
     },
     upload: {
-        // Hanya dipakai saat development tanpa BLOB_READ_WRITE_TOKEN.
-        // Di production file disimpan di Vercel Blob oleh plugin storage (lihat payload.config.ts).
         staticDir: path.resolve(dirname, '../../media'),
         mimeTypes: ['image/*'],
     },

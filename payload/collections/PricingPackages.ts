@@ -5,7 +5,7 @@ import { revalidatePricing, revalidatePricingDelete } from '../hooks/revalidate'
 
 export const PricingPackages: CollectionConfig = {
     slug: 'pricing-packages',
-    labels: { singular: 'Paket Harga', plural: 'Paket Harga' },
+    labels: { singular: 'Harga Paket', plural: 'Harga Paket' },
     admin: {
         useAsTitle: 'name',
         defaultColumns: ['name', 'price', 'order', 'active'],
