@@ -3,17 +3,25 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Computer, ThumbUp, WorkHistory } from '@mui/icons-material';
 import Counter from '@/app/utils/counter';
+import { pick, type StatIcon, type StatItem } from '@/app/lib/cms/types';
 import { useLanguage } from '../providers/LanguageProvider';
 
-const StatisticSection = () => {
-    const prefersReducedMotion = useReducedMotion();
-    const { t } = useLanguage();
+const ICONS: Record<StatIcon, typeof Computer> = { computer: Computer, thumbUp: ThumbUp, workHistory: WorkHistory };
+const DEFAULT_ICONS: StatIcon[] = ['computer', 'thumbUp', 'workHistory'];
 
-    const stats = [
-        { Icon: Computer, to: 10, suffix: '+', label: t.stats.projects },
-        { Icon: ThumbUp, to: 98, suffix: '%', label: t.stats.satisfaction },
-        { Icon: WorkHistory, to: 2, suffix: '', label: t.stats.experience },
-    ];
+const StatisticSection = ({ items }: { items: StatItem[] }) => {
+    const prefersReducedMotion = useReducedMotion();
+    const { t, locale } = useLanguage();
+
+    if (items.length === 0) return null;
+
+    const stats = items.map((item, index) => ({
+        id: item.id,
+        Icon: ICONS[item.icon ?? DEFAULT_ICONS[index % DEFAULT_ICONS.length]],
+        to: item.value,
+        suffix: item.suffix,
+        label: pick(item.label, locale),
+    }));
 
     return (
         <section aria-label={t.stats.label} className="relative z-10 my-8 sm:my-12">
@@ -33,8 +41,8 @@ const StatisticSection = () => {
                         className="pointer-events-none absolute left-1/2 top-[55%] -z-10 aspect-square w-[130%] -translate-x-1/2 rounded-full border-t border-bitara-primary/60 bg-linear-to-b from-bitara-primary/30 to-transparent to-15%"
                     />
                     <dl className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-bitara-primary/10">
-                        {stats.map(({ Icon, to, suffix, label }) => (
-                            <div key={label} className="flex items-center md:justify-center gap-4 sm:gap-5 px-6 py-5 sm:py-6 md:px-8 md:py-8">
+                        {stats.map(({ id, Icon, to, suffix, label }) => (
+                            <div key={id} className="flex items-center md:justify-center gap-4 sm:gap-5 px-6 py-5 sm:py-6 md:px-8 md:py-8">
                                 <dt
                                     className="flex items-center gap-2 text-sm font-medium text-white"
                                     aria-hidden="true"
@@ -55,4 +63,4 @@ const StatisticSection = () => {
     );
 };
 
-export default StatisticSection;
+export default StatisticSection;

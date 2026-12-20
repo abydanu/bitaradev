@@ -1,12 +1,13 @@
 'use client';
 
 import { Check, CreditCard } from '@mui/icons-material';
-import { paketHarga } from '@/app/data/paketHarga';
+import { fill } from '@/app/lib/site';
+import { pick, type PricingPackage } from '@/app/lib/cms/types';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { formatCurrency } from '@/app/i18n/format';
 import { useLanguage } from '../providers/LanguageProvider';
 
-const PaketSection = () => {
+const PaketSection = ({ packages }: { packages: PricingPackage[] }) => {
     const prefersReducedMotion = useReducedMotion();
     const { t, locale } = useLanguage();
     const p = t.pricing;
@@ -36,13 +37,16 @@ const PaketSection = () => {
         },
     };
 
-    const getPrice = (paket: (typeof paketHarga)[number]) =>
-        paket.harga === null ? p.custom : formatCurrency(paket.harga, locale);
+    const getPrice = (paket: PricingPackage) =>
+        paket.price === null ? p.custom : formatCurrency(paket.price, locale);
 
-    const getWhatsAppLink = (paket: (typeof paketHarga)[number]) => {
+    const getWhatsAppLink = (paket: PricingPackage) => {
         const phoneNumber = '6283136863620';
-        const name = p.packages[paket.id].name;
-        const message = `${p.whatsappMessage} *${name}* (${getPrice(paket)} ${p.period})`;
+        const name = pick(paket.name, locale);
+        const template = pick(paket.whatsappMessage, locale);
+        const message = template
+            ? fill(template, { name, price: getPrice(paket), period: p.period })
+            : `${p.whatsappMessage} *${name}* (${getPrice(paket)} ${p.period})`;
 
         return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     };
@@ -87,9 +91,8 @@ const PaketSection = () => {
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.08 }}
                 >
-                    {paketHarga.map((paket, index) => {
+                    {packages.map((paket, index) => {
                         const featured = index === 1;
-                        const pkg = p.packages[paket.id];
 
                         return (
                             <motion.article
@@ -102,7 +105,7 @@ const PaketSection = () => {
                             >
                                 <div className={`pb-6 border-b ${featured ? 'border-white/10' : 'border-line'}`}>
                                     <div className={`size-12 rounded-full flex items-center justify-center mb-6 ${featured ? 'bg-bitara-primary text-bitara-so-dark' : 'bg-bitara-primary/10 text-brand-ink'}`}>
-                                        {index === 0 && (
+                                        {index % 3 === 0 && (
                                             <svg
                                                 className="w-6 h-6"
                                                 fill="none"
@@ -118,7 +121,7 @@ const PaketSection = () => {
                                                 />
                                             </svg>
                                         )}
-                                        {index === 1 && (
+                                        {index % 3 === 1 && (
                                             <svg
                                                 className="w-6 h-6"
                                                 fill="none"
@@ -134,7 +137,7 @@ const PaketSection = () => {
                                                 />
                                             </svg>
                                         )}
-                                        {index === 2 && (
+                                        {index % 3 === 2 && (
                                             <svg
                                                 className="w-6 h-6"
                                                 fill="none"
@@ -153,11 +156,11 @@ const PaketSection = () => {
                                     </div>
 
                                     <h3 className={`text-xl sm:text-2xl font-bold tracking-tight ${featured ? 'text-white' : 'text-ink'}`}>
-                                        {pkg.name}
+                                        {pick(paket.name, locale)}
                                     </h3>
 
                                     <p className={`mt-2 text-sm leading-relaxed ${featured ? 'text-gray-300' : 'text-ink-soft'}`}>
-                                        {pkg.description}
+                                        {pick(paket.description, locale)}
                                     </p>
 
                                     <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
@@ -165,14 +168,14 @@ const PaketSection = () => {
                                             {getPrice(paket)}
                                         </span>
                                         <span className={`text-sm font-medium ${featured ? 'text-gray-400' : 'text-ink-soft'}`}>
-                                                {p.period}
-                                            </span>
+                                            {p.period}
+                                        </span>
                                     </div>
                                 </div>
 
                                 <div className="py-6 flex-1">
                                     <ul className="space-y-3.5">
-                                        {pkg.features.map((fitur, fiturIndex) => (
+                                        {paket.features.map((fitur, fiturIndex) => (
                                             <li
                                                 key={fiturIndex}
                                                 className="flex items-start gap-3"
@@ -184,7 +187,7 @@ const PaketSection = () => {
                                                     <Check sx={{ fontSize: 13 }} />
                                                 </span>
                                                 <span className={`text-sm leading-relaxed ${featured ? 'text-gray-200' : 'text-ink-soft'}`}>
-                                                    {fitur}
+                                                    {pick(fitur, locale)}
                                                 </span>
                                             </li>
                                         ))}
@@ -200,7 +203,7 @@ const PaketSection = () => {
                                             }`}
                                     >
                                         <span aria-hidden="true" className="absolute inset-0 -left-full group-hover/btn:left-full transition-all duration-700 bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-12" />
-                                        <span className="relative z-10">{pkg.cta}</span>
+                                        <span className="relative z-10">{pick(paket.ctaLabel, locale)}</span>
                                         <span aria-hidden="true" className={`relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover/btn:rotate-45 ${featured ? 'bg-white text-bitara-so-dark' : 'bg-bitara-primary text-white'}`}>
                                             ↗
                                         </span>
@@ -215,4 +218,4 @@ const PaketSection = () => {
     );
 };
 
-export default PaketSection;
+export default PaketSection;

@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
-import { portofolioData, portfolioPath } from "./data/portofolioData";
+import { portfolioPath } from "./lib/cms/portofolio";
+import { getPortfolioList } from "./lib/cms/queries";
 import { absoluteUrl } from "./lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const portfolio = await getPortfolioList();
+
   return [
     { url: absoluteUrl("/"), images: [absoluteUrl("/og-image.png")] },
-    ...portofolioData.map((item) => ({
+    ...portfolio.map((item) => ({
       url: absoluteUrl(portfolioPath(item.slug)),
-      images: [absoluteUrl(item.image)],
+      images: [absoluteUrl(item.image.url)],
     })),
   ];
 }

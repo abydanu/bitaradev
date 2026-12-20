@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { dictionaries } from '@/app/i18n/dictionaries';
-import { portfolioPath, type PortfolioItem } from '@/app/data/portofolioData';
+import { portfolioPath } from '@/app/lib/cms/portofolio';
+import type { PortfolioItem } from '@/app/lib/cms/types';
 import { layananData } from '@/app/data/layananData';
 import { CONTACT, LOGO, SITE_NAME, SITE_URL, SOCIALS, absoluteUrl } from './site';
 
@@ -24,7 +25,8 @@ export const faqGraph = () => ({
 });
 
 export const portfolioCopy = (item: PortfolioItem) => ({
-    ...id.portfolio.items[item.key],
+     title: item.title.id,
+    description: item.description.id,
     categoryLabel: id.portfolio.categories[item.category],
 });
 
@@ -68,7 +70,7 @@ export const portfolioGraph = (item: PortfolioItem) => {
                 name: copy.title,
                 description: copy.description,
                 url,
-                image: absoluteUrl(item.image),
+                image: absoluteUrl(item.image.url),
                 genre: copy.categoryLabel,
                 creator: { '@id': ORGANIZATION_ID },
                 publisher: { '@id': ORGANIZATION_ID },

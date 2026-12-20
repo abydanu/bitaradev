@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import PageShell from './components/layout/PageShell';
-import NotFoundContent from './components/portfolio/NotFoundContent';
+import PageShell from '@/app/components/layout/PageShell';
+import NotFoundContent from '@/app/components/portfolio/NotFoundContent';
 
 export const metadata: Metadata = {
   title: 'Halaman tidak ditemukan',

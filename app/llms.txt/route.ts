@@ -1,4 +1,5 @@
-import { portofolioData, portfolioPath } from '@/app/data/portofolioData';
+import { portfolioPath } from '@/app/lib/cms/portofolio';
+import { getPortfolioList } from '@/app/lib/cms/queries';
 import { layananData } from '@/app/data/layananData';
 import { dictionaries } from '@/app/i18n/dictionaries';
 import { CONTACT, SITE_NAME, SOCIALS, absoluteUrl } from '@/app/lib/site';
@@ -7,7 +8,9 @@ const id = dictionaries.id;
 
 export const dynamic = 'force-static';
 
-export function GET() {
+export async function GET() {
+  const portfolio = await getPortfolioList();
+
   const body = [
     `# ${SITE_NAME}`,
     '',
@@ -22,10 +25,7 @@ export function GET() {
     ...layananData.map(({ key }) => `- ${id.services.items[key].title}: ${id.services.items[key].desc}`),
     '',
     '## Studi kasus portofolio',
-    ...portofolioData.map((item) => {
-      const copy = id.portfolio.items[item.key];
-      return `- [${copy.title}](${absoluteUrl(portfolioPath(item.slug))}): ${copy.description}`;
-    }),
+    ...portfolio.map((item) => `- [${item.title.id}](${absoluteUrl(portfolioPath(item.slug))}): ${item.description.id}`),
     '',
     '## Kontak resmi',
     `- Email: ${CONTACT.email}`,

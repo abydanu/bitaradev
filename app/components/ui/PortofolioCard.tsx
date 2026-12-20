@@ -2,15 +2,17 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PortfolioItem, portfolioPath } from '@/app/data/portofolioData';
+import { portfolioPath } from '@/app/lib/cms/portofolio';
+import { pick, type PortfolioItem } from '@/app/lib/cms/types';
 import { useLanguage } from '../providers/LanguageProvider';
 
 const MotionLink = motion.create(Link);
 
 const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
     const [isHovered, setIsHovered] = useState(false);
-    const { t } = useLanguage();
-    const { title, description } = t.portfolio.items[item.key];
+    const { t, locale } = useLanguage();
+    const title = pick(item.title, locale);
+    const description = pick(item.description, locale);
 
     return (
         <motion.div
@@ -25,11 +27,12 @@ const PortofolioCard = ({ item }: { item: PortfolioItem }) => {
                 transition={{ duration: 0.6, ease: "easeOut" }}
             >
                 <Image
-                    src={item.image}
+                    src={item.image.url}
                     alt={`Tampilan proyek ${title}`}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    loading='eager'
                 />
             </motion.div>
 

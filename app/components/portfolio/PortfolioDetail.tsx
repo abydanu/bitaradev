@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import CheckCircle from '@mui/icons-material/CheckCircle';
-import { IMAGE_SIZE, getPortfolioBySlug, getProjectUrl, getRelatedPortfolio, portfolioPath } from '@/app/data/portofolioData';
-import { studiKasusData } from '@/app/data/studiKasusData';
+import { IMAGE_SIZE, portfolioPath } from '@/app/lib/cms/portofolio';
+import { pick, type PortfolioItem } from '@/app/lib/cms/types';
 import { fill, mailtoUrl, whatsappUrl } from '@/app/lib/site';
 import { useLanguage } from '../providers/LanguageProvider';
 
@@ -17,18 +17,18 @@ const labelClass = 'text-sm font-medium text-ink-mute';
 
 const hostname = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
-export default function PortfolioDetail({ slug }: { slug: string }) {
+export default function PortfolioDetail({ item, related }: { item: PortfolioItem; related: PortfolioItem[] }) {
     const { t, locale } = useLanguage();
-    const item = getPortfolioBySlug(slug);
-    if (!item) return null;
-
     const d = t.detail;
-    const copy = t.portfolio.items[item.key];
-    const related = getRelatedPortfolio(slug, 3);
-    const projectUrl = getProjectUrl(item);
-    const studi = studiKasusData[slug];
-    const problem = studi?.problem?.[locale];
-    const results = (studi?.results ?? []).map((r) => r[locale]);
+    const copy = {
+        title: pick(item.title, locale),
+        solution: pick(item.solution, locale),
+        features: item.features.map((feature) => pick(feature, locale)),
+    };
+    const description = pick(item.description, locale);
+    const projectUrl = item.projectUrl;
+    const problem = item.problem ? pick(item.problem, locale) : undefined;
+    const results = item.results.map((result) => pick(result, locale));
     const waMessage = fill(d.waMessage, { title: copy.title });
 
     return (
@@ -62,7 +62,7 @@ export default function PortfolioDetail({ slug }: { slug: string }) {
                         <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] tracking-[-0.03em] text-ink text-balance">
                             {copy.title}
                         </h1>
-                        <p className="mt-5 text-base sm:text-lg leading-relaxed text-ink-soft">{copy.description}</p>
+                        <p className="mt-5 text-base sm:text-lg leading-relaxed text-ink-soft">{copy.solution}</p>
 
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                             {projectUrl && (
@@ -80,7 +80,7 @@ export default function PortfolioDetail({ slug }: { slug: string }) {
                     <div className="lg:col-span-7">
                         <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_40px_90px_-40px_rgba(58,171,219,0.55)]">
                             <Image
-                                src={item.image}
+                                src={item.image.url}
                                 alt={fill(d.imageAlt, { title: copy.title })}
                                 width={IMAGE_SIZE.width}
                                 height={IMAGE_SIZE.height}
@@ -108,7 +108,7 @@ export default function PortfolioDetail({ slug }: { slug: string }) {
                         <h2 id="solusi-heading" className={labelClass}>
                             {d.solution}
                         </h2>
-                        <p className="mt-3 max-w-3xl text-lg sm:text-xl leading-relaxed text-ink">{copy.description}</p>
+                        <p className="mt-3 max-w-3xl text-lg sm:text-xl leading-relaxed text-ink">{description}</p>
                         <h3 className="mt-8 text-sm font-medium text-ink-mute">{d.features}</h3>
                         <ul className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                             {copy.features.map((feature) => (
@@ -203,8 +203,8 @@ export default function PortfolioDetail({ slug }: { slug: string }) {
                                 className="group block overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bitara-primary"
                             >
                                 <Image
-                                    src={project.image}
-                                    alt={fill(d.imageAlt, { title: t.portfolio.items[project.key].title })}
+                                    src={project.image.url}
+                                    alt={fill(d.imageAlt, { title: pick(project.title, locale) })}
                                     width={IMAGE_SIZE.width}
                                     height={IMAGE_SIZE.height}
                                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -212,7 +212,7 @@ export default function PortfolioDetail({ slug }: { slug: string }) {
                                 />
                                 <div className="p-5">
                                     <p className="text-xs font-semibold text-bitara-primary">{t.portfolio.categories[project.category]}</p>
-                                    <h3 className="mt-1 text-lg font-bold text-ink group-hover:text-bitara-dark">{t.portfolio.items[project.key].title}</h3>
+                                    <h3 className="mt-1 text-lg font-bold text-ink group-hover:text-bitara-dark">{pick(project.title, locale)}</h3>
                                 </div>
                             </Link>
                         </li>

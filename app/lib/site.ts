@@ -16,7 +16,8 @@ export const SOCIALS = [
     { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61583968942990' },
 ] as const;
 
-export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+export const absoluteUrl = (path = '/') =>
+    /^https?:\/\//.test(path) ? path : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
 export const whatsappUrl = (message?: string) =>
     `https://wa.me/${CONTACT.whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ''}`;

@@ -10,9 +10,16 @@ import ProcessSection from './contents/AlurSection';
 import TestimonialSection from './contents/TestimoniSection';
 import FaqSection from './contents/FaqSection';
 import Footer from './ui/Footer';
+import type { PortfolioItem, PricingPackage, StatItem } from '@/app/lib/cms/types';
 import styles from '../page-background.module.css';
 
-const HomeClient = () => {
+interface HomeClientProps {
+  stats: StatItem[];
+  packages: PricingPackage[];
+  portfolio: PortfolioItem[];
+}
+
+const HomeClient = ({ stats, packages, portfolio }: HomeClientProps) => {
   return (
     <>
       <div className="min-h-screen w-full relative isolate scroll-smooth">
@@ -31,10 +38,10 @@ const HomeClient = () => {
         </div>
         <Navbar />
         <HeroSection />
-        <StatisticSection />
+        <StatisticSection items={stats} />
         <LayananSection />
-        <PaketSection />
-        <PortofolioSection />
+        <PaketSection packages={packages} />
+        <PortofolioSection items={portfolio} />
         <ProcessSection />
         <TestimonialSection />
         <FaqSection />

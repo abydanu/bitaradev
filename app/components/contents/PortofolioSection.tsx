@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { portofolioData } from '@/app/data/portofolioData';
+import type { PortfolioItem } from '@/app/lib/cms/types';
 import PortofolioCard from '../ui/PortofolioCard';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Work } from '@mui/icons-material';
@@ -31,7 +31,7 @@ const pageButtonBase =
 const pageButtonIdle =
     'border-line bg-surface/70 text-ink-soft hover:border-bitara-primary/50 hover:text-bitara-primary disabled:pointer-events-none disabled:opacity-40';
 
-const PortfolioSection: React.FC = () => {
+const PortfolioSection: React.FC<{ items: PortfolioItem[] }> = ({ items }) => {
     const { t } = useLanguage();
     const pf = t.portfolio;
     const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
@@ -39,8 +39,8 @@ const PortfolioSection: React.FC = () => {
     const listTopRef = useRef<HTMLDivElement>(null);
 
     const filteredItems = activeFilter === 'all'
-        ? portofolioData
-        : portofolioData.filter(item => item.category === activeFilter);
+        ? items
+        : items.filter(item => item.category === activeFilter);
 
     const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
     const currentPage = Math.min(page, totalPages);
@@ -187,7 +187,9 @@ const PortfolioSection: React.FC = () => {
                             variants={cardVariants}
                             className="min-w-0 transition-[translate] duration-300 hover:-translate-y-1.5"
                         >
-                            <PortofolioCard item={item} />
+                            <PortofolioCard
+                                item={item as React.ComponentProps<typeof PortofolioCard>['item']}
+                            />
                         </motion.div>
                     ))}
                 </motion.div>
